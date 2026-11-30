@@ -473,6 +473,51 @@ details.dlg summary{cursor:pointer;padding:2px 0}details.dlg[open] summary{margi
 .kjs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:6px 0 10px;margin-bottom:8px;border-bottom:1px dashed var(--bd)}
 .simk{width:72px;height:72px;display:grid;place-items:center;padding:0}.simk b{font-size:40px;font-weight:500}
 .troots{margin-bottom:6px}.troots .tg{padding:4px 10px;font-size:16px}
+/* ===== kuis penuh (Beranda): satu layar tanpa scroll, header & navigasi aplikasi disembunyikan ===== */
+:root.qfull{padding-top:0;padding-bottom:0}
+.qfull #shd,.qfull #shNav{display:none}
+.qfull #app{padding:0}
+.qz.full{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:0;overflow:hidden}
+.qz.full .qhead{position:relative;top:auto!important;margin:0;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 4px;gap:12px}
+.qz.full .qtitle{display:none}
+.qz.full .qtimer{margin:6px 16px 0}
+.qz.full .qbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:12px 16px 14px}
+.qz.full .qbody>*{flex:none;margin-top:0;margin-bottom:0}
+.qz.full .qlbl{font-size:21px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--fg);line-height:1.25}
+.qz.full .qbody>.qcard{margin-block:auto;min-height:104px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qz.full .qcard .qq{padding:2px 0}.qz.full .qcard .qq:empty{display:none}
+.qz.full .sph{display:none}
+.qz.full .opts{gap:10px}.qz.full .opt{padding:11px 12px}
+.qz.full .qbody>.mtc{margin-block:auto}
+.qz.full .sline{min-height:70px;margin-bottom:0}.qz.full .sbank{margin-bottom:0}
+.qz.full .tin{margin-top:0}.qz.full .kpv{margin-top:0}
+.qz.full .qfoot{position:relative;bottom:auto;border-top-width:1px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.qz.full .sheet{bottom:0}
+/* pilihan ubin: 2 → 2 kolom, 3 → 3 kolom, 4 → 2×2 */
+.opts.tiles{grid-template-columns:repeat(2,1fr);gap:12px}.opts.tiles.c3{grid-template-columns:repeat(3,1fr)}
+.opts.tiles .opt{flex-direction:column;justify-content:center;text-align:center;min-height:96px;padding:10px 6px;gap:2px;font-size:var(--tf,32px);line-height:1.2}
+.opts.tiles.c4 .opt{min-height:84px}.opts.tiles .okey{display:none}.opts.tiles .otx{flex:none;max-width:100%;overflow-wrap:anywhere}
+.opts.tiles .kno{font-size:inherit}.opts.tiles .opt small{font-size:13px}
+/* tombol suara + 🐢 lambat */
+.spw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:6px}.spw .sp2{margin:0}.spw .sph{flex-basis:100%;text-align:center;margin:0}
+.spslow{font:inherit;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue);background:var(--card);border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;padding:6px 11px;cursor:pointer}
+.spslow:active{transform:translateY(2px);border-bottom-width:2px}
+.spw:not(.lis) .spslow{font-size:18px;padding:4px 8px}.spw:not(.lis) .spslow span{display:none}
+/* cocokkan suara ↔ huruf */
+.mtb.mta{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);font-size:20px}
+.mwv{display:inline-flex;align-items:center;gap:3px;height:22px}.mwv i{display:block;width:3px;border-radius:2px;background:currentColor}
+.mtc.aud .mtb{min-height:62px}
+/* menulis: kotak per huruf, dinilai otomatis */
+.qz.full .qbody>.warea{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
+.qz.full .qbody>.qcard.wq{margin:0;min-height:0;flex-direction:row;gap:14px;padding:8px 14px}
+.qz.full .qcard.wq .sp2{width:46px;height:46px;font-size:21px;margin:0;flex:none}
+.inkw{flex:1;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}.inkw canvas{flex:none}
+canvas.ink{display:block;touch-action:none;cursor:crosshair;background:var(--card);border-radius:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas.ink.off{pointer-events:none}
+.inkt{display:flex;gap:8px;justify-content:center}.inkt .tg{margin:0;padding:8px 12px;font-size:14px;font-weight:700}
+.inkt .tg.on{background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue);border-color:var(--blue)}
+.blank.k1{min-width:1em;margin:0 2px}
+.inks{display:inline-block;margin-right:10px;white-space:nowrap}.inks.ok>b:first-child{color:var(--ok)}.inks.no>b:first-child{color:var(--no)}
 </style></head><body><header id="shd" class="top"><button class="bk" id="shBk" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="tlogo" src="__LOGO__" alt="Nihonesia"><div id="shM"></div><button class="rt on" aria-pressed="true">Romaji ON</button></header><div id="app"></div><nav class="bnav" id="shNav" aria-label="Navigasi utama"></nav>
 <script>
 /* dialog di dalam halaman: ask(pesan) = info, ask(pesan, aksi, label) = konfirmasi */
@@ -487,13 +532,24 @@ const $=s=>document.querySelector(s),app=$('#app');
 const ST={get(k,d){try{const v=localStorage.getItem('nh_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('nh_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('nh_'+k)}catch(e){}}};
 const day=o=>new Date(Date.now()+o*864e5).toLocaleDateString('sv');
 let showR=ST.get('showR',true),auto=ST.get('auto',false);
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';speechSynthesis.speak(u)}catch(e){}};
+/* ----- suara Jepang yang lebih jelas -----
+   Suara terbaik di perangkat dipilih otomatis (suara neural/natural/premium dulu, lalu Google, lalu suara bawaan lain),
+   tempo sedikit diperlambat, dan ada mode Lambat (🐢). Pilihan suara & kecepatan bisa diganti di Progres → Pengaturan. */
+let jaVs=[],JAV=null,vrate=ST.get('vrate',.9);
+const vScore=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?40:0)+(/google/i.test(v.name)?30:0)+(/nanami|kyoko|o-?ren|otoya|keita|aoi|daichi|mayu|shiori/i.test(v.name)?20:0)
+ +(/^ja[-_]jp$/i.test(v.lang)?5:0)-(/compact|eloquence|haruka|ayumi|ichiro|sayaka/i.test(v.name)?15:0);
+function jaVoices(){try{jaVs=speechSynthesis.getVoices().filter(v=>/^ja\b|^ja[-_]/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){jaVs=[]}
+ const pref=ST.get('voice','');JAV=jaVs.find(v=>v.name==pref)||jaVs[0]||null}
+try{jaVoices();speechSynthesis.addEventListener('voiceschanged',jaVoices)}catch(e){}
+const jaUtt=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(!JAV)jaVoices();if(JAV)u.voice=JAV;u.rate=rate||vrate;u.pitch=1;u.volume=1;return u};
+// slow = true → tempo lambat; ucapan yang dimulai tepat setelah cancel() kadang hilang di Chrome, jadi diberi jeda singkat
+const speak=(t,slow)=>{try{const s=speechSynthesis,busy=s.speaking||s.pending;s.cancel();const u=jaUtt(t,slow?.6:0);if(busy)setTimeout(()=>s.speak(u),70);else s.speak(u)}catch(e){}};
 // dialog bergaya chat: L = [[pembicara, jepang, romaji, arti]]; pembicara pertama di kiri, berikutnya di kanan
 const chatSp=L=>[...new Set(L.map(l=>l[0]))];
 const chat=L=>{const sp=chatSp(L);return`<div class="chat">${L.map(l=>{const i=sp.indexOf(l[0]);return`<div class="cl${i%2?' me':''}${i>1?' c2':''}"><span class="av">${[...l[0]][0]}</span><div class="bub">${[...l[0]].length>1?`<small class="who">${l[0]}</small>`:''}${l[1]} <button class="sp" data-s="${l[1]}" aria-label="Putar suara">🔊</button><div class="rj ro">${l[2]}</div>${l[3]}</div></div>`}).join('')}</div>`};
 // putar seluruh dialog; nada suara dibedakan per pembicara dan kalimat yang sedang diucapkan ditandai
 function sayAll(L,box){try{speechSynthesis.cancel();const sp=chatSp(L),cl=box?[...box.querySelectorAll('.cl')]:[],mark=i=>cl.forEach((e,j)=>e.classList.toggle('now',j==i));
- L.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang='ja-JP';u.pitch=[1,1.3,.8][sp.indexOf(l[0])%3];u.onstart=()=>mark(i);if(i==L.length-1)u.onend=()=>mark(-1);speechSynthesis.speak(u)})}catch(e){}}
+ L.forEach((l,i)=>{const u=jaUtt(l[1]);u.pitch=[1,1.3,.8][sp.indexOf(l[0])%3];u.onstart=()=>mark(i);if(i==L.length-1)u.onend=()=>mark(-1);speechSynthesis.speak(u)})}catch(e){}}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 /* ===== ROMAJI: tombol ON/OFF di setiap halaman (elemen .ro disembunyikan saat OFF) ===== */
 const rtBtn=()=>`<button class="rt${showR?' on':''}" aria-pressed="${showR}">Romaji ${showR?'ON':'OFF'}</button>`;
@@ -527,7 +583,8 @@ function view(h,back){window.onkeydown=null;clearTimeout(QT);document.querySelec
  const t=document.createElement('template');t.innerHTML=h;const top=[...t.content.children].find(e=>e.classList.contains('top'));if(top)top.remove();
  // posisi geser bilah tab disimpan supaya tidak melompat ke awal saat tab lain dipilih
  const tabX={};app.querySelectorAll('.itabs[data-k]').forEach(x=>tabX[x.dataset.k]=x.scrollLeft);
- app.replaceChildren(t.content);setShell(top||null);
+ // kuis penuh (Beranda): header & navigasi aplikasi disembunyikan supaya kuis muat satu layar tanpa scroll
+ app.replaceChildren(t.content);document.documentElement.classList.toggle('qfull',!!app.querySelector('.qz.full'));setShell(top||null);
  app.querySelectorAll('.itabs').forEach(x=>{x.scrollLeft=tabX[x.dataset.k]||0;const b=x.querySelector('.tg.on');if(!b)return;
   const xr=x.getBoundingClientRect(),br=b.getBoundingClientRect();
   if(br.left<xr.left)x.scrollLeft-=xr.left-br.left+28;else if(br.right>xr.right)x.scrollLeft+=br.right-xr.right+28});
@@ -775,9 +832,13 @@ function prog(){
  <h3>Riwayat kuis</h3>${rows.length?`<div class="card wrap"><table><tr><th>Kuis</th><th>Terbaik</th><th>Terakhir</th><th>Main</th><th>Tanggal</th></tr>${rows.map(([t,r])=>`<tr><td>${t}</td><td>${r.best}%</td><td>${r.last}%</td><td>${r.n}×</td><td>${r.date}</td></tr>`).join('')}</table></div>`:'<p class="sub">Belum ada kuis yang dimainkan.</p>'}
  <h3>Jalur belajar (Beranda)</h3><div class="card">${LVS.map(L=>{const{d,n}=lvProg(L);if(!n)return'';return`<div class="lvp"><b>${L}</b><div><div class="pbar"><i style="width:${d/n*100}%"></i></div><small class="rj">${lvName(L)}</small></div><span class="rj">${d}/${n}</span></div>`}).join('')}</div>
  <h3>Lencana Unit N5</h3><div class="card j5bdgs">${J5U.map(U=>{const got=PG()[`J5:u${U.u}r`];return`<div class="j5bw${got?' on':''}"><span class="j5bdg${got?' on':''}">${J5BADGE[U.ui]}</span><small>${U.u} · ${U.t}</small></div>`}).join('')}</div>
- <h3>Pengaturan</h3><div class="card"><button class="tg${sfxOn?' on':''}" id="psfx">Suara efek: ${sfxOn?'ON':'OFF'}</button><button class="tg${auto?' on':''}" id="pauto">Suara otomatis di kuis: ${auto?'ON':'OFF'}</button></div>
+ <h3>Pengaturan</h3><div class="card"><button class="tg${sfxOn?' on':''}" id="psfx">Suara efek: ${sfxOn?'ON':'OFF'}</button><button class="tg${auto?' on':''}" id="pauto">Suara otomatis di kuis: ${auto?'ON':'OFF'}</button>
+ <button class="tg" id="pvoice">🗣 Suara Jepang: ${JAV?esc(JAV.name.replace(/^Microsoft |\s*-\s*Japanese.*$| \(Japan\)/g,'')):'bawaan perangkat'}${jaVs.length>1?' ⇄':''}</button><button class="tg" id="prate">🐢 Kecepatan suara: ${vrate}×</button></div>
  <p class="rj">Progres disimpan di browser perangkat ini.</p><button class="pb alt" id="rs">Hapus semua progres</button>${navHtml('progres')}`);
  $('#psfx').onclick=()=>{sfxOn=!sfxOn;ST.set('sfx',sfxOn);prog()};$('#pauto').onclick=()=>{auto=!auto;ST.set('auto',auto);prog()};
+ // ganti suara Jepang (urut dari yang paling jelas) dan kecepatan; contoh suara langsung diputar
+ $('#pvoice').onclick=()=>{jaVoices();if(jaVs.length){const i=jaVs.indexOf(JAV);JAV=jaVs[(i+1)%jaVs.length];ST.set('voice',JAV.name)}speak('こんにちは。すし、ずし。');prog()};
+ $('#prate').onclick=()=>{const R=[.8,.9,1],i=R.indexOf(vrate);vrate=R[(i+1)%R.length];ST.set('vrate',vrate);speak('こんにちは。すし、ずし。');prog()};
  if(mk.length)$('#rv').onclick=()=>quiz('Ulangi yang salah',()=>{const c=ST.get('miss',{});return Object.values(c).map(x=>x.it)},prog);
  $('#rs').onclick=()=>{ask('Hapus semua skor, riwayat, daftar soal salah, dan kemajuan jalur belajar?',()=>{['stats','scores','miss','path'].forEach(ST.del);prog()},'Hapus')}}
 
@@ -808,8 +869,9 @@ const PRAISE=['Benar!','Hebat!','Mantap!','Luar biasa!','Keren!','すごい！',
 
 /* ----- kerangka layar kuis: tombol keluar, progress bar, streak, timer, panel hasil ----- */
 let QT=null;
+// o.full: layar kuis penuh tanpa header & navigasi aplikasi, semua isi muat satu layar (kuis Beranda)
 function qShell(o,body,foot=true){
- return`<div class="qz${QDf().ro?'':' hard'}"><div class="qhead"><button class="qx" aria-label="Keluar dari kuis">✕</button><div class="qprog" role="progressbar" aria-valuenow="${o.i}" aria-valuemax="${o.n}"><i style="width:${o.i/o.n*100}%"></i></div><span class="qstreak${o.st>=3?' hot':''}" title="Jawaban benar berturut-turut">🔥${o.st}</span><button class="qsnd" aria-label="Suara efek">${sfxOn?'🔔':'🔕'}</button>${rtBtn()}</div>
+ return`<div class="qz${QDf().ro?'':' hard'}${o.full?' full':''}"><div class="qhead"><button class="qx" aria-label="Keluar dari kuis">✕</button><div class="qprog" role="progressbar" aria-valuenow="${o.i}" aria-valuemax="${o.n}"><i style="width:${o.i/o.n*100}%"></i></div><span class="qstreak${o.st>=3?' hot':''}" title="Jawaban benar berturut-turut">🔥${o.st}</span><button class="qsnd" aria-label="Suara efek">${sfxOn?'🔔':'🔕'}</button>${rtBtn()}</div>
  ${QDf().timer?`<div class="qtimer"><i></i></div>`:''}<div class="qtitle">${o.title} · ${o.i+1}/${o.n} · <span class="dtag ${qd}">${QDf().lab}</span></div><div class="qbody">${body}</div>
  ${foot?`<div class="qfoot"><div class="in"><button class="pb alt pass" id="qpass">Lewati</button><button class="pb" id="qchk" disabled>Periksa</button></div></div>`:''}<div class="sheet" id="sheet" role="status" aria-live="polite"></div></div>`}
 // pasang tombol keluar & suara; jalankan timer tingkat Sulit
@@ -856,11 +918,14 @@ function runQuiz(title,makeItems,back,onDone,opt={}){
  const show=()=>{
   if(i>=q.length){if(onDone)onDone({s,n:q.length});return(opt.result||quizDone)({title,s,n:q.length,bs,xp,t0,again:()=>runQuiz(title,makeItems,back,onDone,opt),back})}
   const it=q[i],R=RENDER[it.kind];it._redo=show;
-  RO_LOCK=!!opt.noRo;view(qShell({title,i,n:q.length,st},R.body(it),it.kind!='write'),back);RO_LOCK=false;
+  // kuis penuh (Beranda): pilihan ganda berisi 2, 3, atau 4 pilihan (diacak per soal); menulis memakai kanvas bernilai otomatis
+  if(opt.full){it.full=true;if(it.kind=='choice'&&it.nOpt==null)it.nOpt=2+Math.floor(Math.random()*3)}
+  RO_LOCK=!!opt.noRo;view(qShell({title,i,n:q.length,st,full:opt.full},R.body(it),it.kind!='write'||!!opt.full),back);RO_LOCK=false;
   if(opt.noSkip&&it.kind!='speak'&&$('#qpass'))$('#qpass').style.display='none';
   const qb=$('.qbody');if(qb&&qb.querySelector('[data-s]'))onSpeak(qb);
-  // suara hanya diputar saat pengguna mengetuk 🔊 (soal dengar & bicara tidak diputar otomatis)
+  // suara hanya diputar saat pengguna mengetuk 🔊 (soal dengar & bicara tidak diputar otomatis); 🐢 = putar lambat
   if(it.say&&$('#sp')){$('#sp').onclick=()=>{speak(it.say);$('#sp').classList.add('played')};if(auto&&!it.listen&&!it.autoSay&&it.kind!='speak')speak(it.say)}
+  if(it.say&&$('#spS'))$('#spS').onclick=()=>{speak(it.say,true);$('#sp')&&$('#sp').classList.add('played')};
   const fin=(ok,head,det,opt={})=>{qStop();if(it.onRes)it.onRes(ok);
    if(ok){s++;st++;bs=Math.max(bs,st);xp+=D.xp;sfx.ok()}else{st=0;sfx.no()}
    if(!opt.tracked)trackStat(ok);
@@ -877,12 +942,16 @@ function runQuiz(title,makeItems,back,onDone,opt={}){
 const sayBtn=it=>(it.sayAfter||it.say)?' <button class="sp" id="sp3" aria-label="Putar suara">🔊</button>':'';
 const detail=(it,ok,ansHtml,extra='')=>(ok?'':qLine('Jawaban benar',`<b class="ans">${ansHtml}</b>${sayBtn(it)}`))+(ok&&ansHtml&&it.kind!='choice'?qLine('Jawaban',`<b class="ans">${ansHtml}</b>${sayBtn(it)}`):'')
  +extra+qLine('Arti',it.mean)+qLine('Arti kalimat soal',it.qa)+(it.e?`<div class="dl">${it.e}</div>`:'');
-const qCard=(it,showQ=true)=>`<div class="qlbl">${it.lbl||'Pilih jawaban yang benar'}</div><div class="card qcard">${showQ&&it.q?`<div class="qq">${it.q}</div>`:''}${showQ&&qRom(it)?`<div class="ro qr">${qRom(it)}</div>`:''}${it.say?`<div style="text-align:center"><button class="sp sp2${it.listen?' big':''}" id="sp" aria-label="Putar suara">🔊</button>${it.listen||it.autoSay?'<div class="rj sph">Ketuk 🔊 untuk memutar suara (boleh diulang)</div>':''}</div>`:''}</div>`;
+const qCard=(it,showQ=true)=>`<div class="qlbl">${it.lbl||'Pilih jawaban yang benar'}</div><div class="card qcard">${showQ&&it.q?`<div class="qq">${it.q}</div>`:''}${showQ&&qRom(it)?`<div class="ro qr">${qRom(it)}</div>`:''}${it.say?`<div class="spw${it.listen||it.autoSay?' lis':''}"><button class="sp sp2${it.listen?' big':''}" id="sp" aria-label="Putar suara">🔊</button><button class="spslow" id="spS" aria-label="Putar suara lambat">🐢<span> Lambat</span></button>${it.listen||it.autoSay?'<div class="rj sph">Ketuk 🔊 untuk memutar suara (boleh diulang)</div>':''}</div>`:''}</div>`;
 
 const RENDER={
  // ----- pilihan ganda -----
- choice:{body:it=>{it._ops=shuf([it.a,...shuf([...new Set(it.d||[])].filter(x=>x!==it.a)).slice(0,QDf().opts-1)]);
-   return qCard(it,!it.listen)+`<div class="opts">${it._ops.map((o,k)=>`<button class="opt" data-k="${k}"><span class="okey">${k+1}</span><span class="otx">${optHtml(o,it)}</span></button>`).join('')}</div>`},
+ choice:{body:it=>{it._ops=shuf([it.a,...shuf([...new Set(it.d||[])].filter(x=>x!==it.a)).slice(0,(it.nOpt||QDf().opts)-1)]);
+   // kuis penuh: pilihan pendek (huruf, kanji, romaji, angka, gambar) tampil sebagai ubin besar: 2 → 2 kolom, 3 → 3 kolom, 4 → 2×2
+   const n=it._ops.length,T=it._ops.map(o=>strip(o).trim()),tile=it.full&&n<=4&&T.every(t=>t.length<=(/[぀-鿿]/.test(t)?4:10));
+   // ukuran huruf ubin menyesuaikan teks terpanjang (huruf Jepang ≈ 1 em, huruf latin ≈ 0,62 em)
+   const tw=Math.max(1.6,...T.map(t=>/[぀-鿿]/.test(t)?[...t].length:t.length*.62)),tf=Math.round(Math.min(34,(n==3?96:146)/tw));
+   return qCard(it,!it.listen)+`<div class="opts${tile?` tiles c${n}`:''}"${tile?` style="--tf:${tf}px"`:''}>${it._ops.map((o,k)=>`<button class="opt" data-k="${k}"><span class="okey">${k+1}</span><span class="otx">${optHtml(o,it)}</span></button>`).join('')}</div>`},
   wire:(it,fin)=>{const ops=it._ops,btns=[...document.querySelectorAll('.opt')];let sel=null,done=false;
    const choose=k=>{if(done)return;sel=k;sfx.tap();btns.forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));$('#qchk').disabled=false};
    const answer=k=>{if(done)return;done=true;const pick=k==null?null:ops[k],ok=pick===it.a;
@@ -916,7 +985,8 @@ const RENDER={
     ta.classList.add(r.ok?'okt':'not');
     fin(r.ok,r.ok?(r.near?'Hampir benar!':null):pass?'Dilewati':'Kurang tepat',detail(it,r.ok,it.mode=='jp'?it.ans:esc(it.ans),(r.ok&&r.near?qLine('Perhatikan ejaannya',`<b class="ans">${it.mode=='jp'?it.ans:esc(it.ans)}</b>`):'')+(v&&!r.ok?qLine('Jawabanmu',esc(v),'bad'):'')))};
    $('#qchk').onclick=()=>answer(false);$('#qpass').onclick=()=>answer(true);it._to=()=>answer(false);
-   ta.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();if(ta.value.trim())answer(false)}}}},
+   // stopPropagation: Enter yang sama jangan sampai ke window, supaya panel hasil tidak langsung dilewati
+   ta.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();e.stopPropagation();if(ta.value.trim())answer(false)}}}},
  // ----- bicara (pengenalan suara) -----
  speak:{body:it=>qCard(it)+`<div class="mic"><button class="micb" id="mic" aria-label="Mulai bicara">🎤</button><div class="rj" id="mst">Ketuk mikrofon, lalu ucapkan kalimat di atas</div>${it.alt?'<button class="tg" id="nomic">🔇 Tidak bisa bicara sekarang</button>':''}</div>`,
   wire:(it,fin,D)=>{$('#qchk').style.display='none';let done=false,tries=0,rec=null;
@@ -936,22 +1006,25 @@ const RENDER={
    $('#qpass').onclick=()=>end(false,'',true)}},
  // ----- menulis (kanvas) -----
  // ----- cocokkan arti: ketuk kata di kiri lalu artinya di kanan -----
+ // it.audio: kolom kiri berisi suara (ketuk untuk mendengar), kolom kanan huruf/kata
  match:{body:it=>{it._L=shuf(it.pairs.map((p,i)=>({...p,i})));it._R=shuf(it.pairs.map((p,i)=>({...p,i})));
-   return`<div class="qlbl">${it.lbl||'Cocokkan pasangan yang benar'}</div><div class="mtc"><div class="mtcol">${it._L.map(p=>`<button class="mtb mtj" data-side="L" data-i="${p.i}">${p.l}</button>`).join('')}</div><div class="mtcol">${it._R.map(p=>`<button class="mtb" data-side="R" data-i="${p.i}">${p.r}</button>`).join('')}</div></div>`},
-  wire:(it,fin)=>{$('#qchk').style.display='none';const B=[...document.querySelectorAll('.mtb')],bad=new Set();let sl=null,sr=null,left=it.pairs.length,miss=0,done=false;
+   const wave='<span class="mwv" aria-hidden="true">'+[3,5,8,12,7,10,14,9,6,11,4].map(h=>`<i style="height:${h*1.4}px"></i>`).join('')+'</span>';
+   return`<div class="qlbl">${it.lbl||'Cocokkan pasangan yang benar'}</div><div class="mtc${it.audio?' aud':''}"><div class="mtcol">${it._L.map(p=>`<button class="mtb mtj${it.audio?' mta':''}" data-side="L" data-i="${p.i}"${it.audio?' aria-label="Putar suara"':''}>${it.audio?'🔊'+wave:p.l}</button>`).join('')}</div><div class="mtcol">${it._R.map(p=>`<button class="mtb" data-side="R" data-i="${p.i}">${p.r}</button>`).join('')}</div></div>`},
+  wire:(it,fin)=>{const qc=$('#qchk');if(it.full)qc.disabled=true;else qc.style.display='none';const B=[...document.querySelectorAll('.mtb')],bad=new Set();let sl=null,sr=null,left=it.pairs.length,miss=0,done=false;
    const list=()=>it.pairs.map(p=>`<div class="dl">${p.l} = ${p.r}</div>`).join('');
    const btn=(s,i)=>B.find(b=>b.dataset.side==s&&+b.dataset.i==i);
    const tryPair=()=>{if(sl==null||sr==null)return;const bl=btn('L',sl),br=btn('R',sr);
-    if(sl==sr){bl.classList.add('ok');br.classList.add('ok');bl.disabled=br.disabled=true;const p=it.pairs[sl];if(p.say)speak(p.say);if(it.onPair)it.onPair(p,!bad.has(sl));left--;
+    if(sl==sr){bl.classList.add('ok');br.classList.add('ok');bl.disabled=br.disabled=true;const p=it.pairs[sl];if(p.say&&!it.audio)speak(p.say);if(it.onPair)it.onPair(p,!bad.has(sl));left--;
      if(!left){done=true;const ok=miss<=1;fin(ok,ok?(miss?'Bagus, hampir sempurna!':pickPraise()):'Masih ada yang tertukar',list())}}
     else{miss++;bad.add(sl);bad.add(sr);sfx.no();[bl,br].forEach(b=>{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),450)})}
     B.forEach(b=>b.classList.remove('sel'));sl=sr=null};
-   B.forEach(b=>b.onclick=()=>{if(done||b.disabled)return;sfx.tap();const s=b.dataset.side;B.filter(x=>x.dataset.side==s).forEach(x=>x.classList.toggle('sel',x===b));if(s=='L')sl=+b.dataset.i;else sr=+b.dataset.i;tryPair()});
+   B.forEach(b=>b.onclick=()=>{if(done||b.disabled)return;const s=b.dataset.side;if(it.audio&&s=='L')speak(it.pairs[+b.dataset.i].say);else sfx.tap();B.filter(x=>x.dataset.side==s).forEach(x=>x.classList.toggle('sel',x===b));if(s=='L')sl=+b.dataset.i;else sr=+b.dataset.i;tryPair()});
    $('#qpass').onclick=()=>{if(done)return;done=true;it.pairs.forEach((p,i)=>{if(!btn('L',i).disabled&&it.onPair)it.onPair(p,false)});fin(false,'Dilewati',list())};
    it._to=()=>$('#qpass').click()}},
- write:{body:it=>`<div class="wtop"><span class="qlbl" style="margin:0">✍️ Tulis jawabannya</span><button class="tg" id="wm">Mode: ${wmode=='bebas'?'Bebas':'Cek otomatis'} ⇄</button></div>
+ write:{body:it=>it.full?`<div class="qlbl">✍️ ${it.lbl||(it.chars.some(c=>/[一-龯々]/.test(c))?'Tulis kanjinya':it.chars.length>1?'Tulis kata ini':'Tulis hurufnya')}</div>
+  <div class="card qcard wq"><div class="qq">${it.q}</div>${it.say?'<button class="sp sp2" id="sp" aria-label="Putar suara">🔊</button>':''}</div><div id="warea" class="warea"></div>`:`<div class="wtop"><span class="qlbl" style="margin:0">✍️ Tulis jawabannya</span><button class="tg" id="wm">Mode: ${wmode=='bebas'?'Bebas':'Cek otomatis'} ⇄</button></div>
   <div class="card qcard"><div class="qq">${it.q}</div>${it.qr?`<div class="ro qr">${it.qr}</div>`:''}${it.say?'<div style="text-align:center"><button class="sp sp2" id="sp" aria-label="Putar suara">🔊</button></div>':''}</div><div id="warea"></div>`,
-  wire:(it,fin)=>{$('#wm').onclick=()=>{wmode=wmode=='bebas'?'ketat':'bebas';ST.set('wmode',wmode);it._redo()};
+  wire:(it,fin)=>{if(it.full)return writeInk(it,$('#warea'),fin);$('#wm').onclick=()=>{wmode=wmode=='bebas'?'ketat':'bebas';ST.set('wmode',wmode);it._redo()};
    (wmode=='bebas'?writeFree:writeStrict)(it,$('#warea'),ok=>fin(ok,null,'',{noSheet:true}))}}};
 
 /* ----- pemeriksaan jawaban ketik (toleran salah ketik) ----- */
@@ -1145,6 +1218,137 @@ function writeStrict(it,box,done){
  $('#wg').onclick=()=>finish(true);
  if(!skipEmpty())draw()}
 
+/* ===== MENULIS DI KUIS BERANDA: tulis bebas di kotak, dinilai otomatis dari bentuk tulisannya =====
+   1. Input       goresan disimpan sebagai daftar titik 0–1 (relatif kanvas), terpisah dari gambar di layar → undo, hapus,
+                  dan gambar ulang mudah; kanvas tetap tajam di layar beresolusi tinggi; touch-action:none mencegah halaman bergulir.
+   2. Perapian    Ramer–Douglas–Peucker → titik kunci; hampir lurus = garis lurus, melengkung = Chaikin corner cutting.
+   3. Normalisasi dipotong ke kotak pembatas, diskalakan proporsional, dipusatkan, lalu jadi topeng biner N×N.
+                  Huruf referensi (jalur goresan KanjiVG) diproses dengan cara yang sama.
+   4. Kerangka    Zhang–Suen menipiskan kedua topeng jadi garis tengah (ketebalan garis tidak dihitung sebagai kesalahan).
+   5. Skor 0–100% cakupan F1 dalam ±3,5 px (40%) + Chamfer distance dua arah (40%) + kemiripan rasio lebar/tinggi (20%).
+   6. Terbaca     skor belum cukup → dibandingkan dengan 46 kana; target paling mirip dan skornya ≥ 40% = diterima.
+   7. Snap        tulisan yang diterima diganti huruf referensi hijau di posisi panduan.
+   8. Beberapa huruf: kanvas dibagi N kotak; goresan masuk ke kotak tempat ia mulai, koordinatnya diubah ke ukuran kotak itu,
+                  lalu setiap kotak dinilai sendiri. */
+// N = ukuran topeng (56×56), TOL = toleransi cakupan (±3,5 px), C0 = jarak Chamfer yang bernilai 0, PASS = skor "rapi", READ = batas "terbaca"
+// (dikalibrasi dengan tulisan simulasi: ±97% tulisan benar diterima, ±1% tulisan salah/tanpa tenten diterima)
+const INK={N:56,M:4,R:1.6,TOL:3.5,C0:8,PASS:.7,READ:.4,REF:{}};
+// jarak titik p ke ruas a–b
+INK.segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+INK.rdp=(P,eps)=>{if(P.length<3)return P.slice();let mi=0,md=0;for(let i=1;i<P.length-1;i++){const d=INK.segD(P[i],P[0],P[P.length-1]);if(d>md){md=d;mi=i}}
+ return md<=eps?[P[0],P[P.length-1]]:[...INK.rdp(P.slice(0,mi+1),eps).slice(0,-1),...INK.rdp(P.slice(mi),eps)]};
+INK.chaikin=(P,k)=>{for(let n=0;n<k&&P.length>2;n++){const o=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];
+  o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(P[P.length-1]);P=o}return P};
+// rapikan satu goresan; satuan = sisi kotak huruf (1)
+INK.tidy=P=>{if(P.length<2||plen(P)<.025)return[P[0]];
+ const K=INK.rdp(P,.012),a=K[0],b=K[K.length-1],ch=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(K.length==2||(ch>.04&&Math.max(...P.map(p=>INK.segD(p,a,b)))<Math.max(.015,ch*.06)))return[a,b];
+ return INK.chaikin(K,3)};
+// topeng biner N×N: kotak pembatas → skala proporsional → dipusatkan; garis digambar dengan cap bulat berjari-jari R
+INK.mask=S=>{const{N,M,R}=INK,P=S.flat();if(!P.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const[x,y]of P){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}
+ const w=x1-x0,h=y1-y0,ext=Math.max(w,h,1e-6),sc=(N-2*M)/ext,ox=(N-w*sc)/2-x0*sc,oy=(N-h*sc)/2-y0*sc,m=new Uint8Array(N*N);
+ const dot=(cx,cy)=>{for(let y=Math.max(0,Math.floor(cy-R));y<=Math.min(N-1,Math.floor(cy+R));y++)for(let x=Math.max(0,Math.floor(cx-R));x<=Math.min(N-1,Math.floor(cx+R));x++)if((x+.5-cx)**2+(y+.5-cy)**2<=R*R)m[y*N+x]=1};
+ for(const st of S){const q=st.map(([x,y])=>[x*sc+ox,y*sc+oy]);if(q.length==1){dot(q[0][0],q[0][1]);continue}
+  for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i],k=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.5));for(let j=0;j<=k;j++)dot(a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k)}}
+ // rasio lebar/tinggi diberi bantalan supaya bentuk tipis (ー, 一) tidak ekstrem
+ return{m,ar:(w+ext*.15)/(h+ext*.15)}};
+// penipisan Zhang–Suen → daftar titik kerangka
+INK.thin=m=>{const N=INK.N,a=m.slice(),G=(x,y)=>x<0||y<0||x>=N||y>=N?0:a[y*N+x];let ch=true;
+ while(ch){ch=false;for(let s=0;s<2;s++){const del=[];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!a[y*N+x])continue;
+   const p=[G(x,y-1),G(x+1,y-1),G(x+1,y),G(x+1,y+1),G(x,y+1),G(x-1,y+1),G(x-1,y),G(x-1,y-1)],B=p.reduce((u,v)=>u+v,0);if(B<2||B>6)continue;
+   let A=0;for(let i=0;i<8;i++)if(!p[i]&&p[(i+1)%8])A++;if(A!=1)continue;
+   if(s?(p[0]&&p[2]&&p[6])||(p[0]&&p[4]&&p[6]):(p[0]&&p[2]&&p[4])||(p[2]&&p[4]&&p[6]))continue;del.push(y*N+x)}
+  if(del.length){ch=true;del.forEach(i=>a[i]=0)}}}
+ const out=[];for(let i=0;i<N*N;i++)if(a[i])out.push([i%N,(i/N)|0]);return out};
+INK.glyph=S=>{const k=INK.mask(S);return k?{sk:INK.thin(k.m),ar:k.ar}:null};
+// huruf referensi dari jalur goresan KanjiVG (109×109), disampel setiap ±1,5 satuan
+INK.ref=c=>{if(c in INK.REF)return INK.REF[c];const S=(STK[c]||[]).map(d=>{smp.setAttribute('d',d);const L=smp.getTotalLength(),k=Math.max(2,Math.ceil(L/1.5));
+  return Array.from({length:k+1},(_,j)=>{const p=smp.getPointAtLength(L*j/k);return[p.x/109,p.y/109]})});const g=S.length?INK.glyph(S):null;if(g)g.S=S;return INK.REF[c]=g};
+INK.near=(A,B)=>A.map(([x,y])=>{let d=1e9;for(const[u,v]of B){const e=(x-u)*(x-u)+(y-v)*(y-v);if(e<d)d=e}return Math.sqrt(d)});
+// skor 0–1: cakupan F1 (40%) + Chamfer (40%) + proporsi (20%)
+INK.cmp=(U,R)=>{if(!U||!R||!U.sk.length||!R.sk.length)return{s:0,f1:0,cd:99,pr:0};const du=INK.near(U.sk,R.sk),dr=INK.near(R.sk,U.sk),T=INK.TOL,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const P=du.filter(d=>d<=T).length/du.length,Rc=dr.filter(d=>d<=T).length/dr.length,f1=P+Rc?2*P*Rc/(P+Rc):0,cd=(avg(du)+avg(dr))/2,pr=Math.min(U.ar,R.ar)/Math.max(U.ar,R.ar);
+ return{s:.4*f1+.4*Math.max(0,1-cd/INK.C0)+.2*pr,f1,cd,pr}};
+// kana kecil dibandingkan tanpa ukuran, jadi pasangan besarnya tidak dihitung sebagai "lebih mirip"
+INK.BIG={ぁ:'あ',ぃ:'い',ぅ:'う',ぇ:'え',ぉ:'お',っ:'つ',ゃ:'や',ゅ:'ゆ',ょ:'よ',ゎ:'わ',ァ:'ア',ィ:'イ',ゥ:'ウ',ェ:'エ',ォ:'オ',ッ:'ツ',ャ:'ヤ',ュ:'ユ',ョ:'ヨ',ヮ:'ワ'};
+/* tenten ゛ / maru ゜ hanya sebagian kecil bentuk huruf, jadi す tanpa tenten tetap mirip ず. Karena itu tanda di kanan atas
+   dihitung dari data goresan: [garis/titik kecil, lingkaran kecil]; huruf referensi dihitung dengan cara yang sama
+   (す 0,0 · ず 2,0 · ぱ 0,1). Target harus paling cocok jumlah tandanya dibanding variannya (す⇄ず, は⇄ば⇄ぱ). */
+INK.marks=S=>{const P=S.flat();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of P){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}
+ const w=x1-x0||1e-6,h=y1-y0||1e-6,ext=Math.max(w,h);let d=0,o=0;
+ for(const st of S){let a=1e9,b=1e9,c=-1e9,e=-1e9;for(const[x,y]of st){if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>e)e=y}
+  const cx=(a+c)/2,cy=(b+e)/2;if(Math.max(c-a,e-b)>.3*ext||(cx-x0)/w<.55||(cy-y0)/h>.45)continue;
+  const L=plen(st),gap=st.length>1?Math.hypot(st[0][0]-st[st.length-1][0],st[0][1]-st[st.length-1][1]):0;if(st.length>2&&L>.08*ext&&gap<.35*L)o++;else d++}
+ return[d,o]};
+INK.mk=c=>{const g=INK.ref(c);return g?g.mk||(g.mk=INK.marks(g.S)):null};
+INK.VAR=c=>{const kt=/[ァ-ヺ]/.test(c);return(J5SND[toHira(c)]||[]).map(x=>kt?toKata(x):x).filter(x=>INK.mk(x))};
+/* kanji: banyak kanji berbagi bagian besar bentuknya (木 dan 水 skornya bisa >80%), jadi kanji selalu dibandingkan dengan
+   kanji selevel yang jumlah goresannya mirip (±2, paling banyak 60); target harus yang paling mirip */
+INK.KS={};
+INK.kjSet=c=>{if(INK.KS[c])return INK.KS[c];const k=KJM[c],n=(STK[c]||[]).length,d=x=>Math.abs(STK[x.k].length-n);
+ return INK.KS[c]=KJ.filter(x=>x.k!=c&&(!k||x.l==k.l)&&STK[x.k]&&STK[x.k].length&&d(x)<=2).sort((a,b)=>d(a)-d(b)).slice(0,60).map(x=>x.k)};
+// nilai satu huruf. S = goresan dalam koordinat kotak (0–1). Hasil {s, ok, how:'rapi'|'terbaca', like}
+INK.grade=(c,S)=>{const U=INK.glyph(S),R=INK.ref(c);if(!U||!R)return{s:0,ok:false};const r=INK.cmp(U,R),V=INK.VAR(c);
+ if(/[一-龯々]/.test(c)){let best=c,bs=r.s;for(const x of INK.kjSet(c)){const s=INK.cmp(U,INK.ref(x)).s;if(s>bs){bs=s;best=x}}
+  return best!=c?{...r,ok:false,like:best}:r.s>=INK.PASS?{...r,ok:true,how:'rapi'}:r.s>=INK.READ?{...r,ok:true,how:'terbaca'}:{...r,ok:false}}
+ if(V.length){const m=INK.marks(S),dist=x=>{const e=INK.mk(x);return Math.abs(m[0]-e[0])+2*Math.abs(m[1]-e[1])},d0=dist(c);
+  // varian yang jumlah tandanya lebih cocok → salah; sama cocok → bentuk keseluruhan yang menentukan
+  for(const v of V){const dv=dist(v);if(dv<d0||(dv==d0&&INK.cmp(U,INK.ref(v)).s>r.s))return{...r,ok:false,like:v,mark:true}}}
+ if(r.s>=INK.PASS)return{...r,ok:true,how:'rapi'};
+ if(!/[ぁ-ゖァ-ヺ]/.test(c))return{...r,ok:false};
+ let best=c,bs=r.s;for(const x of(/[ァ-ヺ]/.test(c)?KA:[...H])){if(x==c||x==INK.BIG[c])continue;const s=INK.cmp(U,INK.ref(x)).s;if(s>bs){bs=s;best=x}}
+ return best==c&&r.s>=INK.READ?{...r,ok:true,how:'terbaca'}:{...r,ok:false,like:best!=c?best:''}};
+
+// layar menulis: kotak per huruf, ↶ urungkan, 🗑 hapus, 👁 panduan; tombol Periksa di bawah menilai semua kotak
+function writeInk(it,box,fin){
+ const ch=it.chars,n=ch.length,cols=n<=3?n:Math.ceil(n/2),rows=Math.ceil(n/cols),dpr=Math.min(3,window.devicePixelRatio||1);
+ let S=[],cur=null,guide=!!QDf().trace,res=null,bs=0;
+ box.innerHTML=`<div class="inkw"><canvas class="ink" id="ink" aria-label="Kotak menulis ${n} huruf"></canvas>
+ <div class="inkt"><button class="tg" id="iu" aria-label="Urungkan goresan terakhir">↶ Urungkan</button><button class="tg" id="ic">🗑 Hapus</button><button class="tg${guide?' on':''}" id="ig" aria-pressed="${guide}">👁 Panduan</button></div></div>`;
+ const wrap=box.querySelector('.inkw'),tb=box.querySelector('.inkt'),cv=$('#ink'),cx=cv.getContext('2d'),chk=$('#qchk');
+ const bx=i=>[(i%cols)*bs,Math.floor(i/cols)*bs];
+ // kotak tempat goresan dimulai
+ const boxOf=p=>{const x=Math.min(cols-1,Math.max(0,Math.floor(p[0][0]*cols))),y=Math.min(rows-1,Math.max(0,Math.floor(p[0][1]*rows)));return Math.min(n-1,y*cols+x)};
+ const glyph=(c,i,col,w,al=1)=>{const[x,y]=bx(i);cx.save();cx.globalAlpha=al;cx.translate(x,y);cx.scale(bs/109,bs/109);cx.strokeStyle=col;cx.lineWidth=w;(STK[c]||[]).forEach(d=>cx.stroke(new Path2D(d)));cx.restore()};
+ const line=(p,col,w)=>{const W=bs*cols,H=bs*rows;cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=w;cx.beginPath();
+  if(p.length==1){cx.arc(p[0][0]*W,p[0][1]*H,w*.6,0,7);cx.fill();return}p.forEach((q,j)=>j?cx.lineTo(q[0]*W,q[1]*H):cx.moveTo(q[0]*W,q[1]*H));cx.stroke()};
+ const draw=()=>{if(!bs)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,bs*cols,bs*rows);cx.lineCap=cx.lineJoin='round';
+  const fg=cssv('--fg'),bd=cssv('--bd'),okc=cssv('--ok'),noc=cssv('--no'),W=Math.max(6,bs*.05);
+  for(let i=0;i<n;i++){const[x,y]=bx(i),r=res&&res[i];
+   cx.strokeStyle=r?(r.ok?okc:noc):bd;cx.lineWidth=2;cx.strokeRect(x+1,y+1,bs-2,bs-2);
+   cx.strokeStyle=bd;cx.lineWidth=1.2;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(x+bs/2,y+8);cx.lineTo(x+bs/2,y+bs-8);cx.moveTo(x+8,y+bs/2);cx.lineTo(x+bs-8,y+bs/2);cx.stroke();cx.setLineDash([]);
+   if(r&&r.ok)glyph(ch[i],i,okc,5.5);else if(r)glyph(ch[i],i,okc,4.5,.35);else if(guide)glyph(ch[i],i,bd,4.5)}
+  S.forEach(st=>{const r=res&&res[boxOf(st.p)];if(!r||!r.ok)line(st.p,r?noc:fg,W)});
+  if(cur)line(cur,fg,W);
+  if(res)res.forEach((r,i)=>{const[x,y]=bx(i);cx.font=`800 ${Math.max(12,Math.round(bs*.085))}px system-ui,sans-serif`;cx.textBaseline='top';cx.fillStyle=r.ok?okc:noc;cx.fillText(r.empty?'—':Math.round(r.s*100)+'%',x+8,y+7)})};
+ const size=()=>{if(!cv.isConnected)return;const w=wrap.clientWidth,h=(wrap.clientHeight-tb.offsetHeight-10)||w;const b=Math.max(56,Math.floor(Math.min(w/cols,h/rows,340)));if(b==bs)return;bs=b;
+  cv.style.width=bs*cols+'px';cv.style.height=bs*rows+'px';cv.width=Math.round(bs*cols*dpr);cv.height=Math.round(bs*rows*dpr);draw()};
+ size();if(window.ResizeObserver){const ro=new ResizeObserver(()=>cv.isConnected?size():ro.disconnect());ro.observe(wrap)}
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ cv.onpointerdown=e=>{if(res)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];draw()};
+ cv.onpointermove=e=>{if(!cur)return;const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+  for(const ev of evs.length?evs:[e]){const p=pt(ev),l=cur[cur.length-1];if(Math.hypot((p[0]-l[0])*cols,(p[1]-l[1])*rows)>.003)cur.push(p)}draw()};
+ // goresan selesai → dirapikan dalam satuan kotak (sumbu x & y sebanding), lalu disimpan kembali sebagai 0–1
+ cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;const raw=cur;cur=null;S.push({p:INK.tidy(raw.map(([x,y])=>[x*cols,y*rows])).map(([x,y])=>[x/cols,y/rows])});chk.disabled=false;draw()};
+ const tools=on=>['#iu','#ic','#ig'].forEach(s=>$(s).disabled=!on);
+ $('#iu').onclick=()=>{S.pop();chk.disabled=!S.length;draw()};
+ $('#ic').onclick=()=>{S=[];chk.disabled=true;draw()};
+ $('#ig').onclick=e=>{guide=!guide;e.currentTarget.classList.toggle('on',guide);e.currentTarget.setAttribute('aria-pressed',guide);draw()};
+ const grade=()=>{if(res||!S.length)return;const per=ch.map(()=>[]);
+  S.forEach(st=>{const b=boxOf(st.p),ox=b%cols,oy=Math.floor(b/cols);per[b].push(st.p.map(([x,y])=>[x*cols-ox,y*rows-oy]))});
+  res=per.map((ss,i)=>ss.length?INK.grade(ch[i],ss):{s:0,ok:false,empty:true});tools(false);cv.classList.add('off');draw();
+  const ok=res.every(r=>r.ok),tidy=res.every(r=>r.how=='rapi');
+  const sc=res.map((r,i)=>`<span class="inks ${r.ok?'ok':'no'}"><b>${ch[i]}</b> ${r.empty?'belum ditulis':Math.round(r.s*100)+'%'} ${r.ok?(r.how=='terbaca'?'✓ terbaca':'✓'):'✗'}${!r.ok&&r.like?` · lebih mirip <b>${r.like}</b>${r.mark?' (cek tenten ゛/maru ゜)':''}`:''}</span>`).join(' ');
+  fin(ok,ok?(tidy?pickPraise():'Terbaca!'):'Belum tepat',detail(it,ok,it.ans,qLine('Nilai tulisan',sc)))};
+ chk.disabled=true;chk.onclick=grade;
+ // siapkan 46 huruf pembanding di waktu luang supaya penilaian "terbaca" tidak tertunda saat Periksa ditekan
+ const warm=[...new Set(ch.flatMap(c=>/[ァ-ヺ]/.test(c)?KA:/[ぁ-ゖ]/.test(c)?[...H]:/[一-龯々]/.test(c)?INK.kjSet(c):[c]))],idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
+ const step=d=>{while(warm.length&&d.timeRemaining()>4)INK.ref(warm.shift());if(warm.length&&cv.isConnected)idle(step)};idle(step);
+ if($('#qpass'))$('#qpass').onclick=()=>{if(res)return;res=ch.map(()=>({s:0,ok:false,empty:true}));tools(false);draw();fin(false,'Dilewati',detail(it,false,it.ans))};
+ window.onkeydown=e=>{if(e.key=='Enter'&&!chk.disabled){e.preventDefault();grade()}else if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();if(!res)$('#iu').click()}}}
+
 /* ===== SCREENS ===== */
 /* ----- HIRAGANA / KATAKANA: dasar, dakuon, handakuon, yōon ----- */
 const toKata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
@@ -1177,6 +1381,8 @@ function kanaModes(sc){const L=kanaPool(sc),both=()=>sc()=='both',nm=x=>x.kt?'ka
 /* ----- KANJI: daftar per kategori, detail + urutan goresan, latihan menulis ----- */
 const kjOpt=k=>`<b style="font-size:24px">${k.k}</b><small>${kjY(k)}</small><small class="ro">${kjYR(k)}</small>`;
 const kjRead=k=>`${kjY(k)}<small class="ro">${kjYR(k)}</small>`;
+// cara baca + romaji yang selalu tampil (jawaban soal ketik romaji, juga saat romaji OFF)
+const kjReadR=k=>`${kjY(k)} · ${kjYR(k)}`;
 let kC=ST.get('kjC',''),kL=ST.get('kjL','N5'),kQ='',kS=ST.get('kjS','');
 const KSORT={'':'Urut: kategori',goresan:'Urut: jumlah goresan',jlpt:'Urut: tingkat JLPT',char:'Urut: karakter'};
 const kjSort=(L,m)=>m=='goresan'?[...L].sort((a,b)=>a.s.length-b.s.length||LV.indexOf(a.l)-LV.indexOf(b.l)):m=='jlpt'?[...L].sort((a,b)=>LV.indexOf(a.l)-LV.indexOf(b.l)||a.s.length-b.s.length):m=='char'?[...L].sort((a,b)=>a.k.codePointAt(0)-b.k.codePointAt(0)):L;
@@ -2615,8 +2821,14 @@ const tag=(it,en)=>{if(!it)return null;it.onRes=ok=>memUpd(memKey(en),ok);return
 // soal menulis di kanvas: kanji (petunjuk: arti + bacaan romaji) atau kata kana sampai 5 huruf (petunjuk: arti + romaji)
 function lWrite(en){const x=en.x;
  if(en.t=='K'){if(!canWrite(x.k))return null;return{kind:'write',q:`${x.a}<br><span class="knr">${kjYR(x)}</span>`,qr:'',say:kjSay(x),chars:[x.k],ans:`${x.k} · ${kjYR(x)}`}}
- if(en.t=='W'){const k=x.k.replace(/^〜/,'');if([...k].length>5||!canWrite(k))return null;return{kind:'write',q:`${x.a}<br><span class="knr">${x.r}</span>`,qr:'',say:k,chars:[...k],ans:`${k} · ${x.r}`}}
+ if(en.t=='W'){const k=x.k.replace(/^〜/,'');if([...k].length>4||!canWrite(k))return null;return{kind:'write',q:`${x.a}<br><span class="knr">${x.r}</span>`,qr:'',say:k,chars:[...k],ans:`${k} · ${x.r}`}}
  return null}
+// esai ketik romaji: cara baca kata / kanji, atau romaji kalimat pendek
+function lRomaji(en){const x=en.x;let it=null;
+ if(en.t=='W')it={kind:'type',mode:'jp',lbl:'Ketik cara bacanya (romaji)',q:big(x.j),qr:'',accept:[x.k],roms:[x.r],exact:true,ans:`${x.j}${x.j!=x.k?` (${x.k})`:''} · ${x.r}`,mean:x.a,sayAfter:x.k,ph:'Ketik romaji…'};
+ else if(en.t=='K')it={kind:'type',mode:'jp',lbl:'Ketik salah satu cara bacanya (romaji)',q:big(x.k,56),qr:'',accept:[...x.kun.map(y=>y.replace(/[.\-]/g,'')),...x.on.map(toHira)],roms:[...x.kun.map(kunR),...x.on.map(rom)],exact:true,ans:kjReadR(x),mean:x.a,sayAfter:kjSay(x),ph:'Ketik romaji…'};
+ else if(en.t=='S'&&x[2]&&[...jstrip(x[1])].length<=18)it={kind:'type',mode:'jp',lbl:'Ketik romaji kalimat ini',q:`<span style="font-size:22px">${x[1]}</span>`,qr:'',accept:[x[1]],roms:[x[2]],ans:`${x[1]}<br>${x[2]}`,mean:x[3],sayAfter:x[1],ph:'Ketik romaji…'};
+ return tag(it,en)}
 const genRec=en=>tag(LGEN[en.t].rec(en.x,en.l),en);
 const genProd=en=>{for(const f of shuf(LGEN[en.t].prod)){const it=f(en.x,en.l);if(it)return tag(it,en)}return genRec(en)};
 // soal cocokkan arti dari 3–5 materi sejenis
@@ -2641,9 +2853,11 @@ function lessonItems(node,PL){
  const mt=genMatch(news),prod=news.slice(0,Math.max(3,Math.ceil(news.length*.6))).map(genProd).filter(Boolean);
  // menulis diperbanyak: 2 soal tulis kanji / kata per pelajaran
  const wr=news.map(e=>tag(lWrite(e),e)).filter(Boolean).slice(0,2);
+ // esai ketik romaji diperbanyak: 3 soal per pelajaran
+ const rt=shuf(news).map(lRomaji).filter(Boolean).slice(0,3);
  const recR=e=>e.t=='W'&&Math.random()<.5?tag(GEN.W[2](e.x),e):genRec(e);
  const rv=rev.map(e=>memOf(M,e)<=1?recR(e):genProd(e)).filter(Boolean),rm=rev.length>=3?genMatch(rev):null;
- return[...prev,...rec,...(mt?[mt]:[]),...shuf([...prod,...wr,...rv,...(rm?[rm]:[])])].slice(0,22)}
+ return[...prev,...rec,...(mt?[mt]:[]),...shuf([...prod,...wr,...rt,...rv,...(rm?[rm]:[])])].slice(0,24)}
 const starTxt=v=>{const n=Math.floor(v||0);return n?'★'.repeat(n):'✓ selesai'};
 
 /* ===== BERANDA: JALUR BELAJAR ala Duolingo, N5 → N1 =====
@@ -2869,7 +3083,7 @@ function nodePop(btn,PL,st){
  g.onclick=()=>{ov.remove();if(node.k=='C'){const P2=PG();P2[id]=1;ST.set('path',P2);addXp(20);confetti();sfx.done();ST.set('justDone',id);beranda();return}
   const ents=node.k=='L'?node.ls.e:node.ents,n=node.k=='L'?Math.min(12,Math.max(8,ents.length+4)):15;
   const title=`${PL.L} · ${node.k=='L'?lessonLabel(node.ls,node.ls.no-1):'Ulasan unit '+(node.u.u+1)}`;
-  runQuiz(title,()=>lessonItems(node,PL),beranda,r=>{const acc=r.s/r.n,P2=PG(),stars=acc==1?3:acc>=.8?2:acc>=.6?1:.1;P2[id]=Math.max(P2[id]||0,stars);ST.set('path',P2);ST.set('justDone',id)},{noRo:true})}}
+  runQuiz(title,()=>lessonItems(node,PL),beranda,r=>{const acc=r.s/r.n,P2=PG(),stars=acc==1?3:acc>=.8?2:acc>=.6?1:.1;P2[id]=Math.max(P2[id]||0,stars);ST.set('path',P2);ST.set('justDone',id)},{noRo:true,full:true})}}
 // panduan unit: daftar materi yang dipelajari
 function unitGuide(u){
  const row=e=>e.t=='W'?`<div class="exw"><span class="j">${e.x.j}</span><span class="m">${e.x.k}<span class="ro"> · ${e.x.r}</span><br><small class="rj">${e.x.a}</small></span><button class="sp" data-s="${e.x.k}">🔊</button></div>`
@@ -3091,7 +3305,7 @@ const G5={
   return{kind:'choice',lbl:'Bagaimana cara membacanya?',q:big(e.j),qr:'',a:e.r,d,sayAfter:e.say,mean:e.a}},
  // ketik romaji (atau kana) dari huruf/kata
  ketik(e,c){if(e.t=='H'&&Math.random()<.5){const w=j5Word(e,c);if(w)e=w}if(!['H','W','V'].includes(e.t))return null;
-  return{kind:'type',mode:'jp',lbl:'Ketik cara bacanya (romaji)',q:big(e.j),qr:'',accept:[e.k],roms:[e.r],exact:true,ans:`${e.j} <span class="ro">(${e.r})</span>`,sayAfter:e.say,mean:e.t!='H'?e.a:'',ph:'Ketik romaji…'}},
+  return{kind:'type',mode:'jp',lbl:'Ketik cara bacanya (romaji)',q:big(e.j),qr:'',accept:[e.k],roms:[e.r],exact:true,ans:knAns(e),sayAfter:e.say,mean:e.t!='H'?e.a:'',ph:'Ketik romaji…'}},
  // Text Input: ketik romaji, langsung berubah menjadi Hiragana/Katakana
  input(e,c){if(!['W','H'].includes(e.t))return null;const kt=isKt(e.k);
   return{kind:'type',mode:'kana',kt,lbl:kt?'Tulis dengan Katakana':'Tulis dengan Hiragana',q:`<span style="font-size:30px;font-weight:800">${e.r}</span><br><small class="rj" style="font-weight:400">${e.a}</small>`,qr:'',ans:e.k,target:e.k,sayAfter:e.say,ph:kt?'Ketik romaji, mis. ko-hi- → コーヒー':'Ketik romaji, mis. sakura → さくら'}},
@@ -3114,12 +3328,24 @@ const G5={
   const foc=c.L.fokus?[c.L.fokus]:c.E.filter(x=>x.t=='H').map(x=>x.j);let idx=tk.map((t,i)=>i).filter(i=>foc.includes(tk[i]));if(!idx.length)idx=tk.map((t,i)=>i);
   const i=shuf(idx)[0],ans=tk[i],d=j5Look(ans,c);if(d.length<2)return null;
   return{kind:'choice',lbl:'Lengkapi katanya',q:`<span style="font-size:32px">${tk.map((t,k)=>k==i?'<span class="blank">＿</span>':t).join('')}</span><br><small class="rj" style="font-weight:400">${w.a}</small>`,qr:w.r,a:ans,d,nr:true,sayAfter:w.say,e:`${w.k} <span class="ro">(${w.r})</span>`}},
- // Matching Pair
- cocok(e,c){const pr=x=>x.t=='H'?{l:`<span style="font-size:26px">${x.j}</span>`,r:x.r,say:x.say}:x.t=='K'?{l:`<span style="font-size:26px">${x.j}</span>`,r:x.a,say:x.say}:x.t=='Q'?{l:x.j,r:x.res.j,say:x.say}:{l:`${x.j}${x.k!=x.j?`<small>${x.k}</small>`:''}`,r:x.a,say:x.say};
-  const E=uniq(uniq(shuf(c.E.filter(x=>x.t==e.t&&['H','W','K','V','Q'].includes(x.t))),x=>pr(x).r),x=>pr(x).l).slice(0,5);if(E.length<3)return null;
-  return{kind:'match',lbl:e.t=='H'?'Cocokkan huruf dengan bunyinya':e.t=='Q'?'Cocokkan ungkapan dengan jawabannya':'Cocokkan dengan artinya',pairs:E.map(x=>({...pr(x),key:'J:'+x.key}))}},
+ // Matching Pair: materi pelajaran ini dulu, ditambah materi unit yang sudah dipelajari (3–5 pasangan)
+ cocok(e,c){if(!['H','W','K','V','Q','G','N'].includes(e.t))return null;
+  const pr=x=>x.t=='H'?{l:`<span style="font-size:26px">${x.j}</span>`,r:x.r,say:x.say}:x.t=='K'?{l:`<span style="font-size:26px">${x.j}</span>`,r:x.a,say:x.say}:x.t=='Q'?{l:x.j,r:x.res.j,say:x.say}
+   :x.t=='G'?{l:x.j,r:x.a}:x.t=='N'?{l:`<b>${x.j}</b>`,r:x.k,say:x.say}:{l:`${x.j}${x.k!=x.j?`<small>${x.k}</small>`:''}`,r:x.a,say:x.say};
+  const f=x=>x.t==e.t&&(x.t!='Q'||x.res.j.length<=14),E=uniq(uniq([e,...shuf(c.E.filter(x=>x!==e&&f(x))),...shuf(c.pool.filter(x=>f(x)&&!c.E.includes(x)))],x=>strip(pr(x).r)),x=>strip(pr(x).l)).slice(0,5);if(E.length<3)return null;
+  return{kind:'match',lbl:'Ketuk pasangan yang cocok',pairs:E.map(x=>({...pr(x),key:'J:'+x.key}))}},
+ // Matching Pair suara: ketuk 🔊 lalu pasangkan dengan huruf/kata yang terdengar
+ cocokD(e,c){if(!['H','W','K','V'].includes(e.t)||!e.say)return G5.cocok(e,c);const f=x=>x.t==e.t&&!!x.say;
+  const E=uniq(uniq([e,...shuf(c.E.filter(x=>x!==e&&f(x))),...shuf(c.pool.filter(x=>f(x)&&!c.E.includes(x)))],x=>x.say),x=>x.j).slice(0,4);if(E.length<3)return null;
+  return{kind:'match',audio:true,lbl:'Ketuk pasangan yang cocok',pairs:E.map(x=>({l:x.r,r:`<span style="font-size:${[...x.j].length>2?18:26}px">${x.j}</span>`,say:x.say,key:'J:'+x.key}))}},
+ // Esai: ketik romaji (huruf, kata, angka, kanji, atau kalimat pendek)
+ romaji(e,c){if(e.t=='K')return G5.k2h(e,c);if(['H','W','V'].includes(e.t))return G5.ketik(e,c);
+  if(e.t=='N')return{kind:'type',mode:'jp',lbl:'Ketik cara bacanya (romaji)',q:big(e.j,[...e.j].length>5?32:46),qr:'',accept:[e.k],roms:[e.r],exact:true,ans:`${e.k} · ${e.r}`,mean:e.a,sayAfter:e.say,ph:'Ketik romaji…'};
+  let s=null;if(e.t=='Q'||(e.t=='S'&&!J5KNU.has(e.L.u)))s={j:e.j,r:e.r,a:e.a};else if(e.t=='D'){const i=pickIdx5(e,c,e.lines.length);if(i<0)return null;const l=e.lines[i];s={j:l[1],r:l[2],a:l[3]}}
+  if(!s||!s.r||[...jstrip(s.j)].length>18)return null;
+  return{kind:'type',mode:'jp',lbl:'Ketik romaji kalimat ini',q:`<span style="font-size:22px">${s.j}</span>`,qr:'',accept:[s.j],roms:[s.r],ans:`${s.j}<br>${s.r}`,mean:s.a,sayAfter:s.j,ph:'Ketik romaji…'}},
  // Writing: tulis huruf/kanji di kanvas
- tulis(e,c){let ch;const kk=(e.k||'').replace(/^〜/,'');if(e.t=='H')ch=[...e.j];else if(e.t=='K')ch=[e.j];else if((e.t=='W'||e.t=='V')&&[...kk].length<=5)ch=[...kk];else return null;if(!canWrite(ch.join('')))return null;
+ tulis(e,c){let ch;const kk=(e.k||'').replace(/^〜/,'');if(e.t=='H')ch=[...e.j];else if(e.t=='K')ch=[e.j];else if((e.t=='W'||e.t=='V')&&[...kk].length<=4)ch=[...kk];else return null;if(!canWrite(ch.join('')))return null;
   return{kind:'write',q:e.t=='H'?big(e.r,40):`${e.a}<br>${knR(e.r)}`,qr:'',say:e.say,chars:ch,ans:`${ch.join('')} · ${e.r}`}},
  // bedakan seion / dakuon / handakuon
  beda(e,c){if(e.t!='H')return null;const R=['かきくけこ|がぎぐげご','さしすせそ|ざじずぜぞ','たてと|だでど','はひふへほ|ばびぶべぼ|ぱぴぷぺぽ'].map(x=>x.split('|'));
@@ -3211,8 +3437,8 @@ const G5={
   return{kind:'choice',lbl:'Dengarkan, lalu pilih kanjinya',q:'',listen:true,qr:'',say:e.say,a:op(e.x),d:o.map(op),nr:true,mean:e.a,e:kjRead(e.x)}},
  j2k(e,c){if(e.t=='W')return G5.a2j(e,c);if(e.t!='K')return null;const o=kOth(e,c).filter(k=>kjSay(k)!=e.say),op=k=>`<b style="font-size:30px">${k.k}</b>`;
   return{kind:'choice',lbl:'Pilih kanji untuk bacaan ini',q:big(e.say,40),qr:rom(e.say),a:op(e.x),d:o.map(op),nr:true,mean:e.a,sayAfter:e.say}},
- k2h(e,c){if(e.t=='K')return{kind:'type',mode:'jp',lbl:'Ketik salah satu cara bacanya',q:big(e.j,64),qr:'',accept:[...e.x.kun.map(x=>x.replace(/[.\-]/g,'')),...e.x.on.map(toHira)],roms:[...e.x.kun.map(kunR),...e.x.on.map(rom)],exact:true,ans:kjRead(e.x),mean:e.a,sayAfter:e.say,ph:'Ketik dengan kana atau romaji…'};
-  if(e.t!='W')return null;return{kind:'type',mode:'jp',lbl:'Ketik cara baca kata ini',q:big(e.j),qr:'',accept:[e.k],roms:[e.r],exact:true,ans:`${e.k} <span class="ro">(${e.r})</span>`,mean:e.a,sayAfter:e.say,ph:'Ketik dengan kana atau romaji…'}},
+ k2h(e,c){if(e.t=='K')return{kind:'type',mode:'jp',lbl:'Ketik salah satu cara bacanya',q:big(e.j,64),qr:'',accept:[...e.x.kun.map(x=>x.replace(/[.\-]/g,'')),...e.x.on.map(toHira)],roms:[...e.x.kun.map(kunR),...e.x.on.map(rom)],exact:true,ans:kjReadR(e.x),mean:e.a,sayAfter:e.say,ph:'Ketik dengan kana atau romaji…'};
+  if(e.t!='W')return null;return{kind:'type',mode:'jp',lbl:'Ketik cara baca kata ini',q:big(e.j),qr:'',accept:[e.k],roms:[e.r],exact:true,ans:`${e.k} · ${e.r}`,mean:e.a,sayAfter:e.say,ph:'Ketik dengan kana atau romaji…'}},
  kosa(e,c){if(e.t=='K')return G5.kBaca(e,c);if(e.t!='W')return null;const d=[...new Set([...j5Near(e),...oth5(e,c,x=>x.k).map(x=>x.k)])].filter(x=>x!=e.k).slice(0,5);if(d.length<2)return null;
   return{kind:'choice',lbl:'Bagaimana cara baca kata ini?',q:big(e.j),qr:'',a:e.k,d,mean:e.a,sayAfter:e.say}},
  // kata kerja: bentuk kamus → ～ます, lalu ～ません / ～ました
@@ -3291,11 +3517,25 @@ const KN5={
   return{kind:'type',mode:'kana',kt,lbl:kt?'Tulis dengan Katakana':'Tulis dengan Hiragana',q:knR(e.r),qr:'',ans:e.k,target:e.k,mean:knMean(e),sayAfter:e.say,ph:kt?'Ketik romaji, mis. ko-hi- → コーヒー':'Ketik romaji, mis. sakura → さくら'}},
  dikte(e,c){if(knKj(e))return KN5.dengar(e,c);const it=KN5.input(e,c);return{...it,lbl:it.kt?'Dengarkan, lalu tulis dengan Katakana':'Dengarkan, lalu tulis dengan Hiragana',q:'',listen:true,say:e.say}},
  // tulis di kanvas dari romaji (kanji: romaji + arti supaya tidak tertukar dengan kanji lain yang bunyinya sama)
- tulis(e,c){const kj=knKj(e),ch=[...e.j];if(ch.length>(kj?3:5)||!canWrite(e.j))return null;
+ tulis(e,c){const kj=knKj(e),ch=[...e.j];if(ch.length>(kj?3:4)||!canWrite(e.j))return null;
   return{kind:'write',q:knR(e.r)+(kj?`<br><small class="rj">${e.a}</small>`:''),qr:'',say:e.say,chars:ch,ans:knAns(e)}},
  // cocokkan huruf / kanji dengan romajinya
  cocok(e,c){const kj=knKj(e),isK=e.t=='K',E=uniq(uniq(shuf(c.E.filter(x=>x.kn&&knKj(x)==kj&&(x.t=='K')==isK)),x=>x.r),x=>x.j).slice(0,5);if(E.length<3)return null;
-  return{kind:'match',lbl:kj?'Cocokkan kanji dengan bacaannya':'Cocokkan huruf dengan romajinya',pairs:E.map(x=>({l:`<span style="font-size:${knTok(x).length>2?20:26}px">${x.j}</span>`,r:x.r,say:x.say,key:'J:'+x.key}))}}};
+  return{kind:'match',lbl:'Ketuk pasangan yang cocok',pairs:E.map(x=>({l:`<span style="font-size:${knTok(x).length>2?20:26}px">${x.j}</span>`,r:x.r,say:x.say,key:'J:'+x.key}))}},
+ // cocokkan suara ⇄ huruf: ketuk 🔊 di kiri, lalu huruf yang terdengar di kanan
+ cocokD(e,c){const kj=knKj(e),isK=e.t=='K',f=x=>x.kn&&!!x.say&&knKj(x)==kj&&(x.t=='K')==isK;
+  const E=uniq(uniq([e,...shuf(c.E.filter(x=>x!==e&&f(x)))],x=>x.say),x=>x.j).slice(0,4);if(E.length<3)return KN5.cocok(e,c);
+  return{kind:'match',audio:true,lbl:'Ketuk pasangan yang cocok',pairs:E.map(x=>({l:x.r,r:`<span style="font-size:${knTok(x).length>2?18:26}px">${x.j}</span>`,say:x.say,key:'J:'+x.key}))}},
+ // dengarkan kata, lalu pilih huruf yang hilang (pengecoh: bunyi mirip ず/す, bentuk mirip)
+ dengarL(e,c){const w=e.t=='H'?j5Word(e,c):e;if(!w||knKj(w)||knTok(w).length<2)return KN5.dengar(e,c);const tk=knTok(w),foc=e.t=='H'?[e.j]:c.L.fokus?[c.L.fokus]:[];
+  let idx=tk.map((t,i)=>i).filter(i=>foc.includes(tk[i]));if(!idx.length)idx=tk.map((t,i)=>i).filter(i=>!/^[っッー]$/.test(tk[i]));if(!idx.length)return KN5.dengar(e,c);
+  const i=shuf(idx)[0],ans=tk[i],kt=isKt(ans),snd=(J5SND[toHira(ans)]||[]).map(x=>kt?toKata(x):x);
+  const d=[...new Set([...snd,...j5Look(ans,c)])].filter(x=>x!=ans&&kRom(x)!=kRom(ans)).slice(0,5);if(d.length<1)return KN5.dengar(e,c);
+  return{kind:'choice',lbl:'Apa yang kamu dengar?',q:`<span style="font-size:40px;letter-spacing:3px">${tk.map((t,k)=>k==i?'<span class="blank k1">　</span>':t).join('')}</span>`,qr:'',autoSay:true,say:w.say,a:ans,d,nr:true,mean:knMean(w),e:knAns(w)}},
+ romaji(e,c){return KN5.ketik(e,c)}};
+// pasangan bunyi seion ⇄ dakuon / handakuon (か⇄が, す⇄ず, は⇄ば⇄ぱ) untuk pengecoh soal dengar
+const J5SND=(()=>{const m={},s='かがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどはばひびふぶへべほぼはぱひぴふぷへぺほぽばぱびぴぶぷべぺぼぽ';
+ for(let i=0;i<s.length;i+=2){const a=s[i],b=s[i+1];(m[a]=m[a]||[]).push(b);(m[b]=m[b]||[]).push(a)}return m})();
 Object.assign(KN5,{a2j:KN5.r2j,j2a:KN5.j2r,kj2r:KN5.j2r,kr2j:KN5.r2j,kBaca:KN5.j2r,kPilih:KN5.r2j,j2k:KN5.r2j,kosa:KN5.j2r,baca:KN5.j2r,
  gambar:KN5.r2j,gambarR:KN5.j2r,ungkap:KN5.r2j,dengarA:KN5.dengar,kDengar:KN5.dengar,susunK:KN5.susun,k2h:KN5.ketik,
  arti:(e,c)=>KN5[Math.random()<.5?'r2j':'j2r'](e,c),pilgan:(e,c)=>KN5[shuf(['r2j','j2r','dengar'])[0]](e,c),kArti:(e,c)=>G5.kArti(e,c)});
@@ -3307,20 +3547,20 @@ const FMT5={r2j:['a2j'],j2r:['j2a'],dengar:['dengar'],susun:['susunK','urut'],le
  j2k:['j2k'],k2h:['k2h'],kosa:['kosa'],konjug:['konjug'],ubah:['ubah'],teks:['teks'],teksDengar:['teksDengar'],respDengar:['respDengar'],info:['info'],pilgan:['pilgan'],ujian:[],final:[],
  kj2r:['kj2r'],kr2j:['kr2j']};
 const ST5={
- H:{rec:['a2j'],recall:['j2a'],cons:['susunK','lengkap'],prod:['tulis','ketik'],listen:['dengar'],fin:['j2a','a2j','dengar','ketik']},
- W:{rec:['j2a'],recall:['a2j'],cons:['susunK'],prod:['ketik'],listen:['dengarA'],fin:['j2a','a2j','dengarA','gambarR']},
- S:{rec:['j2a'],recall:['isi','a2j'],cons:['susunS'],prod:['bicara'],listen:['dengarA'],fin:['j2a','isi','susunS']},
+ H:{rec:['a2j'],recall:['j2a'],cons:['susunK','lengkap'],prod:['tulis','ketik'],listen:['dengar'],fin:['j2a','a2j','dengar','ketik','romaji','cocok']},
+ W:{rec:['j2a'],recall:['a2j'],cons:['susunK'],prod:['ketik'],listen:['dengarA'],fin:['j2a','a2j','dengarA','gambarR','romaji','cocok']},
+ S:{rec:['j2a'],recall:['isi','a2j'],cons:['susunS'],prod:['bicara'],listen:['dengarA'],fin:['j2a','isi','susunS','romaji']},
  Q:{rec:['respons'],recall:['respons'],cons:['dbuild'],prod:['bicara'],listen:['respDengar'],fin:['respons','respDengar']},
  D:{rec:['kaiwa'],recall:['kaiwa'],cons:['dbuild'],prod:['bicara'],listen:['dengarD'],fin:['kaiwa','dbuild','dengarD']},
  T:{rec:['teks'],recall:['teks'],cons:['teks'],prod:['teks'],listen:['teks'],fin:['teks']},
- K:{rec:['kArti'],recall:['kPilih'],cons:['kBaca'],prod:['tulis'],listen:['kDengar'],fin:['kArti','kBaca','kPilih','j2k']},
+ K:{rec:['kArti'],recall:['kPilih'],cons:['kBaca'],prod:['tulis'],listen:['kDengar'],fin:['kArti','kBaca','kPilih','j2k','romaji']},
  G:{rec:['gArti'],recall:['gPilih'],cons:['gIsi'],prod:['gIsi'],listen:['gArti'],fin:['gArti','gPilih','gIsi']},
- V:{rec:['vArti'],recall:['konjug'],cons:['susunK'],prod:['ketik'],listen:['dengarA'],fin:['konjug','vArti','ubah']},
- N:{rec:['bacaan'],recall:['angka'],cons:['susunK'],prod:['angka'],listen:['dengarN'],fin:['bacaan','angka','dengarN']},
+ V:{rec:['vArti'],recall:['konjug'],cons:['susunK'],prod:['ketik'],listen:['dengarA'],fin:['konjug','vArti','ubah','romaji']},
+ N:{rec:['bacaan'],recall:['angka'],cons:['susunK'],prod:['angka'],listen:['dengarN'],fin:['bacaan','angka','dengarN','romaji']},
  I:{rec:['info'],recall:['info'],cons:['info'],prod:['info'],listen:['info'],fin:['info']},
  // fokus huruf ⇄ romaji: kana (KN) dan kanji (KJ); kalimat di unit huruf hanya ditanya cara baca kata Katakananya (SK)
- KN:{rec:['j2r','r2j'],recall:['r2j','j2r'],cons:['susun','lengkap'],prod:['tulis','ketik'],listen:['dengar'],fin:['j2r','r2j','dengar','susun','tulis','ketik']},
- KJ:{rec:['j2r','r2j'],recall:['r2j','j2r'],cons:['susun','lengkap','kArti'],prod:['tulis','ketik'],listen:['dengar'],fin:['j2r','r2j','tulis','susun','dengar','kArti']},
+ KN:{rec:['j2r','r2j'],recall:['r2j','j2r'],cons:['susun','lengkap'],prod:['tulis','ketik'],listen:['dengar','dengarL'],fin:['j2r','r2j','dengar','dengarL','susun','tulis','ketik','cocokD']},
+ KJ:{rec:['j2r','r2j'],recall:['r2j','j2r'],cons:['susun','lengkap','kArti'],prod:['tulis','ketik'],listen:['dengar'],fin:['j2r','r2j','tulis','susun','dengar','kArti','ketik','cocok']},
  SK:{rec:['kalimat'],recall:['kalimat'],cons:['kalimat'],prod:['kalimat'],listen:['kalimat'],fin:['kalimat']}};
 const st5=(e,k)=>(e.kn?(knKj(e)?ST5.KJ:ST5.KN):e.t=='S'&&J5KNU.has(e.L.u)?ST5.SK:ST5[e.t]||ST5.W)[k];
 // kesalahan → ingatan materi (nh_mem) + daftar Review; soal non-pilihan disimpan sebagai soal pilihan
@@ -3350,12 +3590,16 @@ function j5Items(L){if(j5IsRev(L))return j5Exam(L);const c=j5Ctx(L),E=c.E.length
  j5Fill(B,e=>st5(e,'rec'),E,2,c);
  // format utama: generatornya saja dulu (satu dialog/bacaan boleh memberi beberapa soal), lalu ditambal dengan Recall
  const gm=main.length?j5Fill(B,main,E,5,c,8):0;if(gm<5)j5Fill(B,e=>st5(e,'recall'),E,5-gm,c);
- j5Fill(B,e=>st5(e,'recall'),E,2,c);
+ j5Fill(B,e=>st5(e,'recall'),E,1,c);
  j5Fill(B,e=>st5(e,'cons'),E,1,c);
+ // pasangan cocok: huruf/kata ⇄ romaji/arti, atau suara ⇄ huruf
+ j5Fill(B,()=>shuf(['cocok','cocokD']),E,1,c);
+ // esai ketik romaji diperbanyak: 3 soal
+ j5Fill(B,['romaji'],E,3,c);
  // menulis diperbanyak: 3 soal tulis di unit huruf & kanji, 2 di unit lain
  if(!j5Fill(B,['tulis'],E,E.some(e=>e.kn)?3:2,c))j5Fill(B,e=>st5(e,'prod'),E,1,c);
- j5Fill(B,e=>st5(e,'listen'),E,1,c);
- j5Weak(L,3).forEach(e=>{const cc=j5Ctx(e.L);for(const g of shuf(st5(e,'fin')))if(B.push(j5Make(g,e,cc)))break});
+ j5Fill(B,e=>shuf(st5(e,'listen')),E,1,c);
+ j5Weak(L,2).forEach(e=>{const cc=j5Ctx(e.L);for(const g of shuf(st5(e,'fin')))if(B.push(j5Make(g,e,cc)))break});
  if(B.out.length<14)j5Fill(B,e=>[...main,...shuf(st5(e,'fin'))],E,14-B.out.length,c);
  return B.out}
 // k soal dari pelajaran x memakai format utamanya (untuk ulasan)
@@ -3375,7 +3619,7 @@ function j5Exam(L){const B=j5Bag(),fin=L.f=='final',n=fin?50:L.last?40:15,own=L.
  return fin?shuf(B.out).slice(0,n):B.out.slice(0,n)}
 
 // node di Beranda langsung membuka kuis (tanpa layar materi)
-function j5Run(L){runQuiz(`N5 · ${nn2(L.no)} ${L.n}`,()=>j5Items(L),beranda,null,{noSkip:true,noRo:true,result:o=>j5Result(o,L.id)})}
+function j5Run(L){runQuiz(`N5 · ${nn2(L.no)} ${L.n}`,()=>j5Items(L),beranda,null,{noSkip:true,noRo:true,full:true,result:o=>j5Result(o,L.id)})}
 // layar hasil: akurasi, status (Selesai/Mastery/Perfect), XP; di bawah 80% harus mengulang
 function j5Result(o,id){const acc=o.s/o.n,P=PG(),prev=P[id]||0,md=j5Medal(acc),pv=j5Medal(prev),pass=!!md;
  saveScore(o.title,o.s,o.n);if(acc>prev){P[id]=acc;ST.set('path',P)}
