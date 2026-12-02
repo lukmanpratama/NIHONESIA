@@ -2944,12 +2944,12 @@ function unitTitle(ls){const out=[],cnt={};
  return out.slice(0,2).join(' · ')||'Latihan'}
 const PG=()=>ST.get('path',{});
 const pDone=(P,id)=>(P[id]||0)>0;
-// status tiap simpul: 'done' | 'cur' (saran berikutnya) | 'todo' (belum dikerjakan, tetap bisa dibuka) | 'open' (peti siap dibuka) | 'lock' (peti belum siap)
-// semua pelajaran terbuka, jadi pengguna boleh lompat ke unit mana pun; peti hadiah hanya terbuka bila pelajaran sebelumnya di unit itu selesai
+// status tiap simpul: 'done' | 'cur' (saran berikutnya) | 'todo' (terbuka, belum dikerjakan) | 'open' (peti siap dibuka) | 'lock'
+// pelajaran pertama setiap unit selalu terbuka (boleh lompat ke unit mana pun); di dalam unit, simpul berikutnya terbuka setelah simpul sebelumnya selesai
 function pathState(PL){const P=PG(),st={};let cur=null;
- for(const u of PL.units){let all=true;for(const n of u.nodes){
-  if(n.k=='C'){st[n.id]=pDone(P,n.id)?'done':all?'open':'lock';continue}
-  if(pDone(P,n.id))st[n.id]='done';else{all=false;if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}}}
+ for(const u of PL.units){let blocked=false;for(const n of u.nodes){
+  if(n.k=='C'){st[n.id]=pDone(P,n.id)?'done':blocked?'lock':'open';continue}
+  if(pDone(P,n.id))st[n.id]='done';else if(blocked)st[n.id]='lock';else{blocked=true;if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}}}
  return{st,cur}}
 const lessonEnts=ls=>ls.e;
 let pLv=ST.get('pLv','N5');
@@ -3051,14 +3051,14 @@ function beranda(){
    let title='',status='';
    if(n.k==='L'){
     title=lessonLabel(n.ls,gi);
-    status=isDone?'Selesai':'Mulai Kuis';
+    status=isDone?'Selesai':S=='lock'?'Terkunci':'Mulai Kuis';
     gi++;
    }else if(n.k==='C'){
     title='Peti Hadiah';
     status=isDone?'Dibuka':isCur?'Buka Peti':'Terkunci';
    }else{
     title=`${String(gi+1).padStart(2,'0')}. Ulasan Unit ${ui+1}`;
-    status=isDone?'Selesai':'Mulai Ulasan · 40 soal';
+    status=isDone?'Selesai':S=='lock'?'Ulasan · 40 soal':'Mulai Ulasan · 40 soal';
     gi++;
    }
 
@@ -3167,12 +3167,13 @@ const J5U=JN.map((u,ui)=>({...u,ui,nodes:[...u.ls.map(l=>({k:l.last?'T':'L',l,id
 const J5N=J5U.flatMap(u=>u.nodes);
 const nn2=n=>String(n).padStart(2,'0');
 const j5Medal=a=>a>=1?{c:'perfect',t:'Perfect',i:'💎'}:a>=.9?{c:'mastery',t:'Mastery',i:'🏅'}:a>=J5PASS?{c:'pass',t:'Selesai',i:'✅'}:null;
-// status node: 'done' (lulus) | 'cur' (saran berikutnya) | 'todo' (belum lulus, tetap bisa dibuka) | 'open' (hadiah siap diambil) | 'lock' (hadiah belum siap)
-// semua pelajaran terbuka, jadi pengguna boleh lompat ke unit mana pun; Unit Reward baru bisa diambil setelah Ulasan Unit lulus
+// status node: 'done' (lulus) | 'cur' (saran berikutnya) | 'todo' (terbuka, belum lulus) | 'open' (hadiah siap diambil) | 'lock'
+// pelajaran pertama setiap unit selalu terbuka (boleh lompat ke unit mana pun); di dalam unit, pelajaran berikutnya terbuka
+// setelah pelajaran sebelumnya lulus (≥ 80%); Unit Reward terbuka setelah Ulasan Unit lulus
 function j5State(){const P=PG(),st={};let cur=null;
- for(const U of J5U)for(const n of U.nodes){
-  if(n.k=='R'){const T=U.nodes.find(x=>x.k=='T');st[n.id]=P[n.id]?'done':T&&(P[T.id]||0)>=J5PASS?'open':'lock';continue}
-  if((P[n.id]||0)>=J5PASS)st[n.id]='done';else if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}
+ for(const U of J5U){let blocked=false;for(const n of U.nodes){
+  if(n.k=='R'){st[n.id]=P[n.id]?'done':blocked?'lock':'open';continue}
+  if((P[n.id]||0)>=J5PASS)st[n.id]='done';else if(blocked)st[n.id]='lock';else{blocked=true;if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}}}
  return{st,cur,P}}
 const j5Done=P=>J5L.filter(l=>(P[l.id]||0)>=J5PASS).length;
 
@@ -3719,7 +3720,7 @@ function j5Beranda(lvh){
   const pts=U.nodes.map((n,j)=>({n,j,x:j===N-1?160:(j%2===0?85:235),y:65+j*stepY}));
   let d=`M ${pts[0].x} ${pts[0].y}`;for(let j=1;j<N;j++){const a=pts[j-1],b=pts[j],m=(a.y+b.y)/2;d+=` C ${a.x} ${m}, ${b.x} ${m}, ${b.x} ${b.y}`}
   const nodes=pts.map(({n,x,y})=>{const S=st[n.id],best=P[n.id]||0,md=j5Medal(best);let t='',s2='';
-   if(n.k=='L'||n.k=='T'){t=`${nn2(n.l.no)} · ${n.l.n}`;s2=S=='done'?`${md.t} · ${Math.round(best*100)}%`:best?`Belum lulus · ${Math.round(best*100)}%`:n.k=='T'?'Ulasan Unit · 40 soal':'Mulai'}
+   if(n.k=='L'||n.k=='T'){t=`${nn2(n.l.no)} · ${n.l.n}`;s2=S=='done'?`${md.t} · ${Math.round(best*100)}%`:S=='lock'?(n.k=='T'?'Ulasan Unit · 40 soal':'Terkunci'):best?`Belum lulus · ${Math.round(best*100)}%`:n.k=='T'?'Ulasan Unit · 40 soal':'Mulai'}
    else{t='Unit Reward';s2=S=='done'?'Diambil':S=='open'?'Ambil hadiah!':'XP + Lencana'}
    return`<div class="trail-node-wrap ${S}" style="left:${(x/320*100).toFixed(1)}%;top:${y}px"><button class="trail-node ${n.k} ${S}${n.id==jd?' just':''}${md&&md.c!='pass'?' '+md.c:''}" data-id="${n.id}" aria-label="${esc(t)} (${s2})">${icon(n,S)}${md&&md.c!='pass'&&n.k!='C'?`<span class="j5md">${md.i}</span>`:''}</button>
     <div class="trail-card ${S}" data-id="${n.id}"><span class="trail-card-title">${t}</span><span class="trail-card-status">${s2}</span></div></div>`}).join('');
