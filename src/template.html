@@ -292,6 +292,9 @@ details.dlg summary{cursor:pointer;padding:2px 0}details.dlg[open] summary{margi
 .trail-node.cur{background:var(--ac);box-shadow:0 0 0 10px rgba(226,6,19,.18),0 6px 18px rgba(226,6,19,.38);animation:pulseHalo 1.8s ease-in-out infinite}
 .trail-node.lock{background:#e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.04);color:#64748b}
 :root[data-theme="dark"] .trail-node.lock{background:#1e293b;color:#94a3b8}
+/* belum dikerjakan tapi terbuka (boleh lompat ke unit mana pun) */
+.trail-node.todo{background:var(--card);color:var(--ac);box-shadow:inset 0 0 0 3px var(--ac),0 4px 12px rgba(226,6,19,.14)}
+.trail-card.todo .trail-card-status{color:var(--ac)}
 @keyframes pulseHalo{0%,100%{box-shadow:0 0 0 8px rgba(226,6,19,.16),0 4px 14px rgba(226,6,19,.35)}50%{box-shadow:0 0 0 14px rgba(226,6,19,.28),0 8px 22px rgba(226,6,19,.45)}}
 
 .pico{width:28px;height:28px}
@@ -502,6 +505,13 @@ details.dlg summary{cursor:pointer;padding:2px 0}details.dlg[open] summary{margi
 .spw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:6px}.spw .sp2{margin:0}.spw .sph{flex-basis:100%;text-align:center;margin:0}
 .spslow{font:inherit;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue);background:var(--card);border:2px solid var(--bd);border-bottom-width:4px;border-radius:14px;padding:6px 11px;cursor:pointer}
 .spslow:active{transform:translateY(2px);border-bottom-width:2px}
+/* karakter suara: 🌸 Sakura · 🎋 Kenta · 🐣 Hana (menyala saat bicara) */
+.vch{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.vci{font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:4px;padding:3px 10px 3px 7px;border-radius:999px;border:2px solid var(--bd);background:var(--card);color:var(--mut);opacity:.7;transition:transform .15s,opacity .15s}
+.vci>span{font-size:17px;line-height:1}
+.vci.on{opacity:1;border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card));transform:scale(1.08)}
+.qbody>.vch{margin:0 0 10px}.qz.full .qbody>.vch{margin:0}
+.vchn{font-size:13px;margin:6px 0 0;width:100%}
 .spw:not(.lis) .spslow{font-size:18px;padding:4px 8px}.spw:not(.lis) .spslow span{display:none}
 /* cocokkan suara ↔ huruf */
 .mtb.mta{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);font-size:20px}
@@ -541,15 +551,48 @@ const vScore=v=>(/natural|neural|premium|enhanced|online/i.test(v.name)?40:0)+(/
 function jaVoices(){try{jaVs=speechSynthesis.getVoices().filter(v=>/^ja\b|^ja[-_]/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){jaVs=[]}
  const pref=ST.get('voice','');JAV=jaVs.find(v=>v.name==pref)||jaVs[0]||null}
 try{jaVoices();speechSynthesis.addEventListener('voiceschanged',jaVoices)}catch(e){}
-const jaUtt=(t,rate)=>{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(!JAV)jaVoices();if(JAV)u.voice=JAV;u.rate=rate||vrate;u.pitch=1;u.volume=1;return u};
-// slow = true → tempo lambat; ucapan yang dimulai tepat setelah cancel() kadang hilang di Chrome, jadi diberi jeda singkat
-const speak=(t,slow)=>{try{const s=speechSynthesis,busy=s.speaking||s.pending;s.cancel();const u=jaUtt(t,slow?.6:0);if(busy)setTimeout(()=>s.speak(u),70);else s.speak(u)}catch(e){}};
+/* ----- 3 karakter suara (otomatis, tanpa perlu dipilih) -----
+   Bunyi yang mirip (ぶ・ぷ・じゅ・ゆ) lebih mudah dibedakan bila didengar dari beberapa suara.
+   Setiap karakter memakai suara perangkat yang cocok (wanita/pria) dan nada berbeda; p = nada bila suara cocok,
+   pa = nada bila perangkat tidak punya suara yang cocok (mis. hanya ada suara wanita → Kenta dibuat lebih berat).
+   vch = -1 (default) → Otomatis: huruf tunggal diucapkan ketiga karakter berurutan, kata/kalimat bergiliran
+   setiap diputar; 0–2 = selalu satu karakter (bisa diganti di Progres → Pengaturan). */
+const VCH=[{ic:'🌸',nm:'Sakura',ds:'wanita · jernih',g:'f',p:1.05,pa:1.4,r:1},
+ {ic:'🎋',nm:'Kenta',ds:'pria · berat',g:'m',p:.9,pa:.55,r:.95},
+ {ic:'🐣',nm:'Hana',ds:'anak · tinggi',g:'f',p:1.55,pa:1.8,r:.95}];
+let vch=ST.get('vchr',-1),vemph=ST.get('vemph',true),vrot=0;if(vch!==-1&&!VCH[vch])vch=-1;
+const isMale=v=>/ichiro|keita|otoya|daichi|naoki|hattori|takumi|masaru|kenji|x-ja[cd]-|\bmale\b|男/i.test(v.name+' '+(v.voiceURI||''));
+// suara pilihan (Pengaturan) dipakai untuk karakter yang jenisnya sama; karakter lain memakai suara terbaik yang cocok
+// daftar suara kosong → suara bawaan ja-JP (umumnya wanita) dipakai
+function chVoice(C){if(!JAV)jaVoices();const m=C.g=='m',pick=JAV&&isMale(JAV)==m?JAV:jaVs.find(v=>isMale(v)==m);
+ return pick?{v:pick,p:C.p}:{v:JAV,p:(JAV?isMale(JAV):false)==m?C.p:C.pa}}
+/* ----- penekanan intonasi -----
+   Huruf tunggal (1 mora, mis. ぶ, じゅ) diucapkan lebih lambat dan diulang: di mode Otomatis oleh 3 karakter
+   berurutan, kalau satu karakter dipilih 2× dengan jeda ("ぶ。ぶ。"). Awal bunyi (konsonan b/p/j/y) sering
+   terpotong saat perangkat mulai memutar suara; ucapan berikutnya selalu utuh. Kata kana 2 mora juga diperlambat.
+   Bisa dimatikan di Progres → Pengaturan. */
+const moraN=s=>[...s.replace(/[ゃゅょャュョぁぃぅぇぉァィゥェォゎヮ]/g,'')].length;
+const shortN=t=>vemph&&/^[ぁ-ゖァ-ヺー]+$/.test(t)?moraN(t):0;
+// noE = true → tanpa penekanan (baris dialog: jawaban pendek seperti え tidak diulang); one = ucapkan sekali (bagian dari urutan 3 karakter)
+const jaUtt=(t,rate,ch,noE,one)=>{const n=noE?0:shortN(t),C=VCH[ch]||VCH[0],cv=chVoice(C);
+ const u=new SpeechSynthesisUtterance(n==1&&!one?`${t}。${t}。`:n?t+'。':t);u.lang='ja-JP';if(cv.v)u.voice=cv.v;u.pitch=cv.p;
+ u.rate=Math.max(.45,(rate||vrate)*C.r*(n==1?.78:n==2?.88:1));u.volume=1;return u};
+// penanda karakter yang sedang bicara (deretan 🌸 🎋 🐣 di kartu soal dengar)
+const vchMark=c=>document.querySelectorAll('.vci').forEach(e=>e.classList.toggle('on',+e.dataset.v===c));
+// slow = true → tempo lambat; ch = karakter tertentu (0–2), kosong = mengikuti pengaturan (Otomatis / satu karakter)
+// ucapan yang dimulai tepat setelah cancel() kadang hilang di Chrome, jadi diberi jeda singkat
+const speak=(t,slow,ch,noE)=>{try{const s=speechSynthesis,busy=s.speaking||s.pending;s.cancel();vchMark(-1);
+ const seq=ch!=null?[ch]:vch>=0?[vch]:!noE&&shortN(t)==1?[0,1,2]:[vrot++%3];
+ const U=seq.map(c=>{const u=jaUtt(t,slow?.6:0,c,noE,seq.length>1);u.onstart=()=>vchMark(c);return u});U[U.length-1].onend=()=>vchMark(-1);
+ const go=()=>U.forEach(u=>s.speak(u));if(busy)setTimeout(go,70);else go()}catch(e){}};
+// deretan karakter (bukan tombol): menyala saat karakter itu sedang bicara
+const vchRow=()=>`<div class="vch" aria-hidden="true">${VCH.map((c,k)=>`<span class="vci" data-v="${k}"><span>${c.ic}</span>${c.nm}</span>`).join('')}</div>`;
 // dialog bergaya chat: L = [[pembicara, jepang, romaji, arti]]; pembicara pertama di kiri, berikutnya di kanan
 const chatSp=L=>[...new Set(L.map(l=>l[0]))];
-const chat=L=>{const sp=chatSp(L);return`<div class="chat">${L.map(l=>{const i=sp.indexOf(l[0]);return`<div class="cl${i%2?' me':''}${i>1?' c2':''}"><span class="av">${[...l[0]][0]}</span><div class="bub">${[...l[0]].length>1?`<small class="who">${l[0]}</small>`:''}${l[1]} <button class="sp" data-s="${l[1]}" aria-label="Putar suara">🔊</button><div class="rj ro">${l[2]}</div>${l[3]}</div></div>`}).join('')}</div>`};
-// putar seluruh dialog; nada suara dibedakan per pembicara dan kalimat yang sedang diucapkan ditandai
+const chat=L=>{const sp=chatSp(L);return`<div class="chat">${L.map(l=>{const i=sp.indexOf(l[0]);return`<div class="cl${i%2?' me':''}${i>1?' c2':''}"><span class="av">${[...l[0]][0]}</span><div class="bub">${[...l[0]].length>1?`<small class="who">${l[0]}</small>`:''}${l[1]} <button class="sp" data-s="${l[1]}" data-v="${i%3}" aria-label="Putar suara">🔊</button><div class="rj ro">${l[2]}</div>${l[3]}</div></div>`}).join('')}</div>`};
+// putar seluruh dialog; setiap pembicara memakai karakter suara sendiri (Sakura, Kenta, Hana) dan kalimat yang sedang diucapkan ditandai
 function sayAll(L,box){try{speechSynthesis.cancel();const sp=chatSp(L),cl=box?[...box.querySelectorAll('.cl')]:[],mark=i=>cl.forEach((e,j)=>e.classList.toggle('now',j==i));
- L.forEach((l,i)=>{const u=jaUtt(l[1]);u.pitch=[1,1.3,.8][sp.indexOf(l[0])%3];u.onstart=()=>mark(i);if(i==L.length-1)u.onend=()=>mark(-1);speechSynthesis.speak(u)})}catch(e){}}
+ L.forEach((l,i)=>{const u=jaUtt(l[1],0,sp.indexOf(l[0])%3,true);u.onstart=()=>mark(i);if(i==L.length-1)u.onend=()=>mark(-1);speechSynthesis.speak(u)})}catch(e){}}
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 /* ===== ROMAJI: tombol ON/OFF di setiap halaman (elemen .ro disembunyikan saat OFF) ===== */
 const rtBtn=()=>`<button class="rt${showR?' on':''}" aria-pressed="${showR}">Romaji ${showR?'ON':'OFF'}</button>`;
@@ -591,7 +634,8 @@ function view(h,back){window.onkeydown=null;clearTimeout(QT);document.querySelec
  // baris chip (.tabs) digeser supaya chip aktif terlihat
  app.querySelectorAll('.tabs:not(.itabs)').forEach(x=>{const b=x.querySelector('.tg.on');if(!b)return;const xr=x.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.right>xr.right)x.scrollLeft+=br.right-xr.right+24});shBk.onclick=back||home;rtSync();document.querySelectorAll('.rt').forEach(x=>x.onclick=()=>setR(!showR));
  document.querySelectorAll('.qn').forEach(s=>s.onchange=()=>{qn=+s.value;ST.set('qn',qn)});document.querySelectorAll('.qd').forEach(s=>s.onchange=()=>{qd=s.value;ST.set('qd',qd)});scrollTo(0,0)}
-const onSpeak=el=>{el.onclick=e=>{const b=e.target.closest('[data-s]');if(b)speak(b.dataset.s)}};
+// data-v hanya ada di tombol baris dialog (chat): pakai karakter pembicara itu, tanpa penekanan
+const onSpeak=el=>{el.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const dv=b.dataset.v!=null;speak(b.dataset.s,false,dv?+b.dataset.v:null,dv)}};
 
 /* ===== DATA ===== */
 const H='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
@@ -833,11 +877,16 @@ function prog(){
  <h3>Jalur belajar (Beranda)</h3><div class="card">${LVS.map(L=>{const{d,n}=lvProg(L);if(!n)return'';return`<div class="lvp"><b>${L}</b><div><div class="pbar"><i style="width:${d/n*100}%"></i></div><small class="rj">${lvName(L)}</small></div><span class="rj">${d}/${n}</span></div>`}).join('')}</div>
  <h3>Lencana Unit N5</h3><div class="card j5bdgs">${J5U.map(U=>{const got=PG()[`J5:u${U.u}r`];return`<div class="j5bw${got?' on':''}"><span class="j5bdg${got?' on':''}">${J5BADGE[U.ui]}</span><small>${U.u} · ${U.t}</small></div>`}).join('')}</div>
  <h3>Pengaturan</h3><div class="card"><button class="tg${sfxOn?' on':''}" id="psfx">Suara efek: ${sfxOn?'ON':'OFF'}</button><button class="tg${auto?' on':''}" id="pauto">Suara otomatis di kuis: ${auto?'ON':'OFF'}</button>
- <button class="tg" id="pvoice">🗣 Suara Jepang: ${JAV?esc(JAV.name.replace(/^Microsoft |\s*-\s*Japanese.*$| \(Japan\)/g,'')):'bawaan perangkat'}${jaVs.length>1?' ⇄':''}</button><button class="tg" id="prate">🐢 Kecepatan suara: ${vrate}×</button></div>
+ <button class="tg" id="pvch">${vch<0?'🔄 Karakter suara: Otomatis (3 karakter)':`${VCH[vch].ic} Karakter suara: ${VCH[vch].nm} (${VCH[vch].ds})`} ⇄</button><button class="tg${vemph?' on':''}" id="pemph">🔁 Tekankan huruf pendek: ${vemph?'ON':'OFF'}</button>
+ <button class="tg" id="pvoice">🗣 Suara Jepang: ${JAV?esc(JAV.name.replace(/^Microsoft |\s*-\s*Japanese.*$| \(Japan\)/g,'')):'bawaan perangkat'}${jaVs.length>1?' ⇄':''}</button><button class="tg" id="prate">🐢 Kecepatan suara: ${vrate}×</button>
+ <p class="rj vchn">${VCH.map(c=>`${c.ic} ${c.nm}: ${c.ds}`).join(' · ')}. <b>Otomatis</b>: huruf tunggal (ぶ, ぷ, じゅ, ゆ) diucapkan pelan oleh ketiga karakter berurutan; kata dan kalimat memakai karakter bergiliran setiap diputar. <b>Tekankan huruf pendek</b> OFF = huruf tunggal diucapkan sekali dengan tempo biasa.</p></div>
  <p class="rj">Progres disimpan di browser perangkat ini.</p><button class="pb alt" id="rs">Hapus semua progres</button>${navHtml('progres')}`);
  $('#psfx').onclick=()=>{sfxOn=!sfxOn;ST.set('sfx',sfxOn);prog()};$('#pauto').onclick=()=>{auto=!auto;ST.set('auto',auto);prog()};
  // ganti suara Jepang (urut dari yang paling jelas) dan kecepatan; contoh suara langsung diputar
- $('#pvoice').onclick=()=>{jaVoices();if(jaVs.length){const i=jaVs.indexOf(JAV);JAV=jaVs[(i+1)%jaVs.length];ST.set('voice',JAV.name)}speak('こんにちは。すし、ずし。');prog()};
+ $('#pvoice').onclick=()=>{jaVoices();if(jaVs.length){const i=jaVs.indexOf(JAV);JAV=jaVs[(i+1)%jaVs.length];ST.set('voice',JAV.name)}speak('こんにちは。すし、ずし。',false,JAV&&isMale(JAV)?1:0);prog()};
+ // karakter suara & penekanan; contoh memakai bunyi yang mirip
+ $('#pvch').onclick=()=>{vch=vch>=VCH.length-1?-1:vch+1;ST.set('vchr',vch);speak(vch<0?'ぶ':'こんにちは。ぶ、ぷ、じゅ、ゆ。');prog()};
+ $('#pemph').onclick=()=>{vemph=!vemph;ST.set('vemph',vemph);speak('ぶ');prog()};
  $('#prate').onclick=()=>{const R=[.8,.9,1],i=R.indexOf(vrate);vrate=R[(i+1)%R.length];ST.set('vrate',vrate);speak('こんにちは。すし、ずし。');prog()};
  if(mk.length)$('#rv').onclick=()=>quiz('Ulangi yang salah',()=>{const c=ST.get('miss',{});return Object.values(c).map(x=>x.it)},prog);
  $('#rs').onclick=()=>{ask('Hapus semua skor, riwayat, daftar soal salah, dan kemajuan jalur belajar?',()=>{['stats','scores','miss','path'].forEach(ST.del);prog()},'Hapus')}}
@@ -942,7 +991,7 @@ function runQuiz(title,makeItems,back,onDone,opt={}){
 const sayBtn=it=>(it.sayAfter||it.say)?' <button class="sp" id="sp3" aria-label="Putar suara">🔊</button>':'';
 const detail=(it,ok,ansHtml,extra='')=>(ok?'':qLine('Jawaban benar',`<b class="ans">${ansHtml}</b>${sayBtn(it)}`))+(ok&&ansHtml&&it.kind!='choice'?qLine('Jawaban',`<b class="ans">${ansHtml}</b>${sayBtn(it)}`):'')
  +extra+qLine('Arti',it.mean)+qLine('Arti kalimat soal',it.qa)+(it.e?`<div class="dl">${it.e}</div>`:'');
-const qCard=(it,showQ=true)=>`<div class="qlbl">${it.lbl||'Pilih jawaban yang benar'}</div><div class="card qcard">${showQ&&it.q?`<div class="qq">${it.q}</div>`:''}${showQ&&qRom(it)?`<div class="ro qr">${qRom(it)}</div>`:''}${it.say?`<div class="spw${it.listen||it.autoSay?' lis':''}"><button class="sp sp2${it.listen?' big':''}" id="sp" aria-label="Putar suara">🔊</button><button class="spslow" id="spS" aria-label="Putar suara lambat">🐢<span> Lambat</span></button>${it.listen||it.autoSay?'<div class="rj sph">Ketuk 🔊 untuk memutar suara (boleh diulang)</div>':''}</div>`:''}</div>`;
+const qCard=(it,showQ=true)=>`<div class="qlbl">${it.lbl||'Pilih jawaban yang benar'}</div><div class="card qcard">${showQ&&it.q?`<div class="qq">${it.q}</div>`:''}${showQ&&qRom(it)?`<div class="ro qr">${qRom(it)}</div>`:''}${it.say?`<div class="spw${it.listen||it.autoSay?' lis':''}"><button class="sp sp2${it.listen?' big':''}" id="sp" aria-label="Putar suara">🔊</button><button class="spslow" id="spS" aria-label="Putar suara lambat">🐢<span> Lambat</span></button>${it.listen||it.autoSay?'<div class="rj sph">Ketuk 🔊 untuk memutar suara (boleh diulang)</div>'+vchRow():''}</div>`:''}</div>`;
 
 const RENDER={
  // ----- pilihan ganda -----
@@ -1009,7 +1058,7 @@ const RENDER={
  // it.audio: kolom kiri berisi suara (ketuk untuk mendengar), kolom kanan huruf/kata
  match:{body:it=>{it._L=shuf(it.pairs.map((p,i)=>({...p,i})));it._R=shuf(it.pairs.map((p,i)=>({...p,i})));
    const wave='<span class="mwv" aria-hidden="true">'+[3,5,8,12,7,10,14,9,6,11,4].map(h=>`<i style="height:${h*1.4}px"></i>`).join('')+'</span>';
-   return`<div class="qlbl">${it.lbl||'Cocokkan pasangan yang benar'}</div><div class="mtc${it.audio?' aud':''}"><div class="mtcol">${it._L.map(p=>`<button class="mtb mtj${it.audio?' mta':''}" data-side="L" data-i="${p.i}"${it.audio?' aria-label="Putar suara"':''}>${it.audio?'🔊'+wave:p.l}</button>`).join('')}</div><div class="mtcol">${it._R.map(p=>`<button class="mtb" data-side="R" data-i="${p.i}">${p.r}</button>`).join('')}</div></div>`},
+   return`<div class="qlbl">${it.lbl||'Cocokkan pasangan yang benar'}</div>${it.audio?vchRow():''}<div class="mtc${it.audio?' aud':''}"><div class="mtcol">${it._L.map(p=>`<button class="mtb mtj${it.audio?' mta':''}" data-side="L" data-i="${p.i}"${it.audio?' aria-label="Putar suara"':''}>${it.audio?'🔊'+wave:p.l}</button>`).join('')}</div><div class="mtcol">${it._R.map(p=>`<button class="mtb" data-side="R" data-i="${p.i}">${p.r}</button>`).join('')}</div></div>`},
   wire:(it,fin)=>{const qc=$('#qchk');if(it.full)qc.disabled=true;else qc.style.display='none';const B=[...document.querySelectorAll('.mtb')],bad=new Set();let sl=null,sr=null,left=it.pairs.length,miss=0,done=false;
    const list=()=>it.pairs.map(p=>`<div class="dl">${p.l} = ${p.r}</div>`).join('');
    const btn=(s,i)=>B.find(b=>b.dataset.side==s&&+b.dataset.i==i);
@@ -2895,20 +2944,21 @@ function unitTitle(ls){const out=[],cnt={};
  return out.slice(0,2).join(' · ')||'Latihan'}
 const PG=()=>ST.get('path',{});
 const pDone=(P,id)=>(P[id]||0)>0;
-// status tiap simpul: 'done' | 'cur' | 'open' (peti siap dibuka) | 'lock'
-function pathState(PL){const P=PG(),st={};let blocked=false,cur=null;
- for(const u of PL.units)for(const n of u.nodes){
-  if(n.k=='C'){st[n.id]=pDone(P,n.id)?'done':blocked?'lock':'open';continue}
-  if(pDone(P,n.id))st[n.id]='done';else if(!blocked){st[n.id]='cur';cur=cur||n.id;blocked=true}else st[n.id]='lock'}
+// status tiap simpul: 'done' | 'cur' (saran berikutnya) | 'todo' (belum dikerjakan, tetap bisa dibuka) | 'open' (peti siap dibuka) | 'lock' (peti belum siap)
+// semua pelajaran terbuka, jadi pengguna boleh lompat ke unit mana pun; peti hadiah hanya terbuka bila pelajaran sebelumnya di unit itu selesai
+function pathState(PL){const P=PG(),st={};let cur=null;
+ for(const u of PL.units){let all=true;for(const n of u.nodes){
+  if(n.k=='C'){st[n.id]=pDone(P,n.id)?'done':all?'open':'lock';continue}
+  if(pDone(P,n.id))st[n.id]='done';else{all=false;if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}}}
  return{st,cur}}
 const lessonEnts=ls=>ls.e;
 let pLv=ST.get('pLv','N5');
-/* ----- kartu level N5 → N1 di atas jalur: level berikutnya terbuka setelah semua pelajaran level sebelumnya selesai ----- */
+/* ----- kartu level N5 → N1 di atas jalur: semua level terbuka (boleh lompat), ✓ = semua pelajaran level itu selesai ----- */
 const LVS=['N5','N4','N3','N2','N1'];
 const lvName=L=>(PLV.find(x=>x[0]==L)||[])[1]||'';
 function lvProg(L){const P=PG();if(L=='N5')return{d:j5Done(P),n:J5L.length};const ids=pathLevel(L).units.flatMap(u=>u.nodes.map(n=>n.id));return{d:ids.filter(id=>pDone(P,id)).length,n:ids.length}}
-// status semua level: {L:{open,done,p}}; level hanya dihitung jika level sebelumnya terbuka
-function lvStates(){const S={};let open=true;for(const L of LVS){const p=open?lvProg(L):null,done=!!p&&p.n>0&&p.d>=p.n;S[L]={open,done,p};open=open&&done}return S}
+// status semua level: {L:{open,done,p}}
+function lvStates(){const S={};for(const L of LVS){const p=lvProg(L);S[L]={open:true,done:p.n>0&&p.d>=p.n,p}}return S}
 const LOCKSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7"/></svg>';
 function lvStepper(){let S=lvStates();if(!LVS.includes(pLv)||!S[pLv].open){pLv='N5';ST.set('pLv',pLv)}const p=S[pLv].p||lvProg(pLv);
  return`<section class="lvcard" aria-label="Level belajar N5 sampai N1"><div class="lvsteps">${LVS.map((L,i)=>{const x=S[L],st=L==pLv?'cur':x.done?'done':x.open?'open':'lock';
@@ -3001,14 +3051,14 @@ function beranda(){
    let title='',status='';
    if(n.k==='L'){
     title=lessonLabel(n.ls,gi);
-    status=isDone?'Selesai':isCur?'Mulai Kuis':'Terkunci';
+    status=isDone?'Selesai':'Mulai Kuis';
     gi++;
    }else if(n.k==='C'){
     title='Peti Hadiah';
     status=isDone?'Dibuka':isCur?'Buka Peti':'Terkunci';
    }else{
     title=`${String(gi+1).padStart(2,'0')}. Ulasan Unit ${ui+1}`;
-    status=isDone?'Selesai':isCur?'Mulai Ulasan · 40 soal':'Ulasan · 40 soal';
+    status=isDone?'Selesai':'Mulai Ulasan · 40 soal';
     gi++;
    }
 
@@ -3117,10 +3167,12 @@ const J5U=JN.map((u,ui)=>({...u,ui,nodes:[...u.ls.map(l=>({k:l.last?'T':'L',l,id
 const J5N=J5U.flatMap(u=>u.nodes);
 const nn2=n=>String(n).padStart(2,'0');
 const j5Medal=a=>a>=1?{c:'perfect',t:'Perfect',i:'💎'}:a>=.9?{c:'mastery',t:'Mastery',i:'🏅'}:a>=J5PASS?{c:'pass',t:'Selesai',i:'✅'}:null;
-// status node: 'done' (lulus) | 'cur' (yang sedang dikerjakan) | 'open' (hadiah siap diambil) | 'lock'
-function j5State(){const P=PG(),st={};let blocked=false,cur=null;
- for(const n of J5N){if(n.k=='R'){st[n.id]=P[n.id]?'done':blocked?'lock':'open';continue}
-  if((P[n.id]||0)>=J5PASS)st[n.id]='done';else if(!blocked){st[n.id]='cur';cur=cur||n.id;blocked=true}else st[n.id]='lock'}
+// status node: 'done' (lulus) | 'cur' (saran berikutnya) | 'todo' (belum lulus, tetap bisa dibuka) | 'open' (hadiah siap diambil) | 'lock' (hadiah belum siap)
+// semua pelajaran terbuka, jadi pengguna boleh lompat ke unit mana pun; Unit Reward baru bisa diambil setelah Ulasan Unit lulus
+function j5State(){const P=PG(),st={};let cur=null;
+ for(const U of J5U)for(const n of U.nodes){
+  if(n.k=='R'){const T=U.nodes.find(x=>x.k=='T');st[n.id]=P[n.id]?'done':T&&(P[T.id]||0)>=J5PASS?'open':'lock';continue}
+  if((P[n.id]||0)>=J5PASS)st[n.id]='done';else if(!cur){st[n.id]='cur';cur=n.id}else st[n.id]='todo'}
  return{st,cur,P}}
 const j5Done=P=>J5L.filter(l=>(P[l.id]||0)>=J5PASS).length;
 
@@ -3642,7 +3694,7 @@ function j5Pop(btn,st){const old=document.querySelector('.ppop-ov');const same=o
   h=`<small class="j5pk">UNIT ${U.u} · PELAJARAN ${nn2(L.li+1)}/${U.ls.length}${n.k=='T'?' · ULASAN UNIT':''}</small><b>${nn2(L.no)} · ${L.n}</b><p><span class="j5chip on">${L.j}</span></p>${prev?`<p class="rj">Materi: ${prev}</p>`:''}${rv?`<p class="rj">${rv}</p>`:''}
   ${md?`<p class="rj">${md.i} ${md.t} · akurasi terbaik ${Math.round(best*100)}%</p>`:best?`<p class="rj">Terbaik ${Math.round(best*100)}% · butuh 80% untuk lulus</p>`:''}
   ${S=='lock'?'<p class="rj">🔒 Selesaikan node sebelumnya dengan akurasi minimal 80% untuk membuka pelajaran ini.</p>':`<button class="pb" id="pgo">${S=='done'?'ULANGI KUIS':best?'ULANGI · BUTUH 80%':n.k=='T'?'MULAI ULASAN UNIT':'MULAI KUIS'}</button>`}`}
- else h=S=='lock'?`<small class="j5pk">UNIT ${U.u}</small><b>🎁 Unit Reward</b><p>XP + Lencana ${J5BADGE[n.u]} + unit berikutnya terbuka.</p><p class="rj">🔒 Lulus Ulasan Unit (pelajaran ${nn2(U.ls[U.ls.length-1].no)}) untuk membuka hadiah ini.</p>`
+ else h=S=='lock'?`<small class="j5pk">UNIT ${U.u}</small><b>🎁 Unit Reward</b><p>XP + Lencana ${J5BADGE[n.u]}.</p><p class="rj">🔒 Lulus Ulasan Unit (pelajaran ${nn2(U.ls[U.ls.length-1].no)}) untuk membuka hadiah ini.</p>`
   :S=='done'?`<b>🎁 Hadiah Unit ${U.u} sudah diambil</b><p>Lencana <b class="j5bdg on">${J5BADGE[n.u]}</b> ${U.t} sudah kamu miliki.</p>`
   :`<small class="j5pk">UNIT ${U.u} · ${U.t}</small><b>🎁 Unit Reward siap!</b><p>+50 XP dan lencana <b class="j5bdg on">${J5BADGE[n.u]}</b> untuk menuntaskan ${U.t}.</p><button class="pb" id="pgo">AMBIL HADIAH</button>`;
  const ov=document.createElement('div');ov.className='qsov ppop-ov';ov.dataset.id=id;
@@ -3667,7 +3719,7 @@ function j5Beranda(lvh){
   const pts=U.nodes.map((n,j)=>({n,j,x:j===N-1?160:(j%2===0?85:235),y:65+j*stepY}));
   let d=`M ${pts[0].x} ${pts[0].y}`;for(let j=1;j<N;j++){const a=pts[j-1],b=pts[j],m=(a.y+b.y)/2;d+=` C ${a.x} ${m}, ${b.x} ${m}, ${b.x} ${b.y}`}
   const nodes=pts.map(({n,x,y})=>{const S=st[n.id],best=P[n.id]||0,md=j5Medal(best);let t='',s2='';
-   if(n.k=='L'||n.k=='T'){t=`${nn2(n.l.no)} · ${n.l.n}`;s2=S=='done'?`${md.t} · ${Math.round(best*100)}%`:S=='cur'?(best?`Belum lulus · ${Math.round(best*100)}%`:n.k=='T'?'Ulasan Unit · 40 soal':'Mulai'):n.k=='T'?'Ulasan Unit · 40 soal':'Terkunci'}
+   if(n.k=='L'||n.k=='T'){t=`${nn2(n.l.no)} · ${n.l.n}`;s2=S=='done'?`${md.t} · ${Math.round(best*100)}%`:best?`Belum lulus · ${Math.round(best*100)}%`:n.k=='T'?'Ulasan Unit · 40 soal':'Mulai'}
    else{t='Unit Reward';s2=S=='done'?'Diambil':S=='open'?'Ambil hadiah!':'XP + Lencana'}
    return`<div class="trail-node-wrap ${S}" style="left:${(x/320*100).toFixed(1)}%;top:${y}px"><button class="trail-node ${n.k} ${S}${n.id==jd?' just':''}${md&&md.c!='pass'?' '+md.c:''}" data-id="${n.id}" aria-label="${esc(t)} (${s2})">${icon(n,S)}${md&&md.c!='pass'&&n.k!='C'?`<span class="j5md">${md.i}</span>`:''}</button>
     <div class="trail-card ${S}" data-id="${n.id}"><span class="trail-card-title">${t}</span><span class="trail-card-status">${s2}</span></div></div>`}).join('');
